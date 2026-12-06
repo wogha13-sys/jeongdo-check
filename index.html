@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2D5C">
+<title>정도파트너스 기업진단 · 12개월 수행계획</title>
+<style>
+:root{
+  --navy:#0E2D5C; --navy-2:#16407a; --navy-3:#0a2247;
+  --gold:#B8893B; --gold-2:#d5aa63; --gold-soft:#f3e8d4;
+  --bg:#F8FAFC; --card:#ffffff; --ink:#101a2c; --ink-2:#2b3a52; --muted:#61718a;
+  --line:#e3e9f1; --line-2:#eef2f7;
+  --ok:#0b7a58; --ok-bg:#e6f6ef; --warn:#a2620a; --warn-bg:#fdf3e2;
+  --danger:#b3261e; --danger-bg:#fdecea; --info:#1b4fa8; --info-bg:#e9f0fb;
+  --shadow:0 1px 2px rgba(14,45,92,.06), 0 8px 24px -12px rgba(14,45,92,.18);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#9dc0f0; --navy-2:#b9d3f7; --navy-3:#0a1526;
+    --gold:#e0b46a; --gold-2:#efcb8f; --gold-soft:#2a2418;
+    --bg:#0b1119; --card:#121b27; --ink:#eaf0f8; --ink-2:#cfdaea; --muted:#93a3b8;
+    --line:#22303f; --line-2:#1a2532;
+    --ok:#4ecfa2; --ok-bg:#0f2a22; --warn:#e5a94a; --warn-bg:#2b2213;
+    --danger:#f5857c; --danger-bg:#2c1717; --info:#8ab4f8; --info-bg:#15233a;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 28px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-0.01em;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  overflow-wrap:break-word; word-break:keep-all;
+}
+.num, .mono, .price, .code{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0; line-height:1.3; letter-spacing:-0.02em}
+p{margin:0}
+button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer; border:0; background:none}
+a{color:var(--info)}
+.hidden{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:var(--card);
+  background:color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter:saturate(1.4) blur(12px);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:56px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(150deg, var(--navy) 0%, var(--navy-3) 100%);
+  color:#f6e6c8; display:grid;place-items:center;font-weight:800;font-size:15px;
+  border:1px solid rgba(184,137,59,.5);
+}
+@media (prefers-color-scheme: dark){ .brand-mark{background:linear-gradient(150deg,#1b3a63,#0b1728);color:#f0d7a9} }
+.brand-txt{min-width:0}
+.brand-name{font-weight:750;font-size:14px;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.topbar-sp{flex:1}
+.tb-progress{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.tb-bar{width:74px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.tb-bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy),var(--gold));transition:width .3s ease}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:16px;
+}
+.icon-btn:active{transform:scale(.96)}
+@media (prefers-color-scheme: dark){ .icon-btn{color:var(--ink)} }
+
+/* ---------- layout ---------- */
+.wrap{max-width:1160px;margin:0 auto;padding:16px 16px 8px}
+@media (min-width:900px){ .wrap{padding:24px 24px 12px} }
+.screen{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; border-radius:22px; padding:26px 20px 22px;
+  background:radial-gradient(120% 130% at 100% 0%, #1d4b8c 0%, var(--navy) 42%, var(--navy-3) 100%);
+  color:#fff; box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.08);
+}
+.hero:after{
+  content:""; position:absolute; right:-60px; bottom:-90px; width:240px; height:240px; border-radius:50%;
+  background:radial-gradient(circle, rgba(184,137,59,.30), rgba(184,137,59,0) 68%);
+}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#e8cf9f;font-weight:600;margin-bottom:12px}
+.hero-kicker i{width:18px;height:1px;background:#e8cf9f;display:inline-block}
+.hero h1{font-size:25px;line-height:1.28;font-weight:770;letter-spacing:-0.035em}
+.hero h1 em{font-style:normal;color:#f0d3a0}
+.hero p.lead{margin-top:11px;font-size:13.5px;color:#c8d7ec;max-width:46ch;line-height:1.62}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hero-meta span{
+  font-size:11.5px;padding:5px 9px;border-radius:99px;color:#dbe7f7;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+@media (min-width:900px){
+  .hero{padding:36px 34px 30px}
+  .hero h1{font-size:33px}
+  .hero p.lead{font-size:14.5px}
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 17px;border-radius:12px;font-weight:650;font-size:14px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  text-decoration:none; white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(160deg,#1a4a86,var(--navy-3));color:#fff;border-color:transparent;box-shadow:0 8px 18px -10px rgba(14,45,92,.8)}
+.btn-gold{background:linear-gradient(160deg,var(--gold-2),var(--gold));color:#231703;border-color:transparent;font-weight:700}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-outline{background:transparent}
+.btn.sm{padding:8px 12px;font-size:12.5px;border-radius:10px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 32%, var(--line))}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:16px}
+.section-head{display:flex;align-items:flex-end;gap:10px;margin:26px 4px 12px}
+.section-head h2{font-size:18px;font-weight:760;letter-spacing:-0.03em}
+.section-head .sh-sub{font-size:12px;color:var(--muted);margin-bottom:2px}
+.section-head .sh-no{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:var(--navy);color:#fff;font-size:12px;font-weight:700;font-family:"JetBrains Mono",monospace;
+}
+@media (prefers-color-scheme: dark){ .section-head .sh-no{background:#1e3556;color:#dbe7f7} }
+
+/* ---------- quiz ---------- */
+.quiz-top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.quiz-part-title{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.quiz-title{font-size:21px;font-weight:760;letter-spacing:-0.03em;margin-top:2px}
+.quiz-count{font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.pbar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1a4a86,var(--gold));transition:width .35s cubic-bezier(.3,.8,.4,1)}
+.part-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.part-nav::-webkit-scrollbar{display:none}
+.part-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;
+  border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:12.5px; font-weight:600;
+  transition:.15s;
+}
+.part-chip b{font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.7}
+.part-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){ .part-chip.on{background:#1e3556;border-color:#2c4a75;color:#eaf0f8} }
+.part-chip.done:not(.on){border-color:color-mix(in srgb,var(--ok) 38%, var(--line));color:var(--ok)}
+.q-grid{display:grid;gap:12px;margin-top:12px}
+@media (min-width:920px){ .q-grid{grid-template-columns:1fr 1fr;align-items:start} }
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.q-card.needs{border-color:color-mix(in srgb,var(--danger) 45%, var(--line));box-shadow:0 0 0 3px var(--danger-bg)}
+.q-head{display:flex;gap:9px;align-items:baseline;margin-bottom:3px}
+.q-no{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--gold);flex:0 0 auto}
+.q-title{font-size:15px;font-weight:700;letter-spacing:-0.02em}
+.q-hint{font-size:11.5px;color:var(--muted);margin:2px 0 12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.cols2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media (max-width:420px){ .opts.cols2{grid-template-columns:1fr} }
+.opt{
+  display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;
+  padding:10px 11px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--card); transition:.14s; position:relative;
+}
+.opt:hover{border-color:color-mix(in srgb,var(--navy) 30%, var(--line))}
+.opt .tick{
+  flex:0 0 auto;width:17px;height:17px;border-radius:50%;border:1.6px solid #c3cede;margin-top:1px;
+  display:grid;place-items:center;font-size:10px;color:#fff;transition:.14s;background:var(--card);
+}
+.opt.multi .tick{border-radius:5px}
+.opt .olabel{font-size:13.5px;font-weight:640;letter-spacing:-0.015em}
+.opt .osub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px;line-height:1.45}
+.opt.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 6%, var(--card))}
+@media (prefers-color-scheme: dark){ .opt.on{border-color:#3d6ba6;background:#16283f} }
+.opt.on .tick{background:var(--navy);border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ .opt.on .tick{background:#3d6ba6;border-color:#3d6ba6} }
+.quiz-foot{position:sticky;bottom:0;z-index:30;margin-top:14px;padding:10px 0 calc(4px + env(safe-area-inset-bottom))}
+.quiz-foot-in{
+  display:flex;gap:8px;align-items:center;background:var(--card);
+  background:color-mix(in srgb,var(--card) 92%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);
+}
+.quiz-foot .sp{flex:1}
+.foot-note{font-size:11px;color:var(--muted);padding:0 2px 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+/* ---------- result ---------- */
+.res-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.res-title{font-size:23px;font-weight:780;letter-spacing:-0.04em}
+.res-title small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:4px}
+.client-in{
+  display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:7px 10px;font-size:12px;color:var(--muted);
+}
+.client-in input{
+  border:0;background:transparent;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);
+  width:150px;outline:none;padding:2px 0;
+}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 4px}
+@media (min-width:760px){ .stat-row{grid-template-columns:repeat(4,1fr)} }
+.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.stat .k{font-size:11px;color:var(--muted);font-weight:600}
+.stat .v{font-size:19px;font-weight:760;letter-spacing:-0.03em;margin-top:2px;font-family:"JetBrains Mono",monospace}
+.stat .v small{font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:2px;font-family:Pretendard,sans-serif}
+.stat.gold .v{color:var(--gold)}
+
+.profile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pchip{font-size:11.5px;padding:4px 9px;border-radius:8px;background:var(--line-2);color:var(--ink-2);border:1px solid var(--line)}
+.pchip b{font-weight:700;color:var(--muted);font-size:10.5px;margin-right:4px;letter-spacing:0}
+.kv-list{display:grid;gap:0;margin-top:6px}
+.kv{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv .kk{flex:0 0 92px;color:var(--muted);font-size:12px}
+.kv .vv{flex:1;font-weight:600}
+
+.warn-item{display:flex;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;background:var(--card)}
+.warn-item .wi{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;margin-top:1px}
+.warn-item.crit{border-color:color-mix(in srgb,var(--danger) 35%,var(--line));background:var(--danger-bg)}
+.warn-item.crit .wi{background:var(--danger)}
+.warn-item.warn{border-color:color-mix(in srgb,var(--warn) 32%,var(--line));background:var(--warn-bg)}
+.warn-item.warn .wi{background:var(--warn)}
+.warn-item.info{background:var(--info-bg);border-color:color-mix(in srgb,var(--info) 26%,var(--line))}
+.warn-item.info .wi{background:var(--info)}
+.warn-item .wt{font-size:13px;font-weight:700;letter-spacing:-0.015em}
+.warn-item .wd{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.55}
+.warn-item .wa{font-size:11.5px;color:var(--muted);margin-top:4px;font-weight:600}
+
+/* phase */
+.phase{margin-top:16px}
+.phase-head{display:flex;align-items:center;gap:9px;margin:0 2px 8px}
+.phase-badge{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:7px;
+  background:var(--navy);color:#fff;font-family:"JetBrains Mono",monospace;
+}
+@media (prefers-color-scheme: dark){ .phase-badge{background:#1e3556;color:#dbe7f7} }
+.phase-head h3{font-size:14.5px;font-weight:740}
+.phase-head .ph-sub{font-size:11.5px;color:var(--muted);margin-left:auto;font-family:"JetBrains Mono",monospace}
+.rec-grid{display:grid;gap:9px}
+@media (min-width:960px){ .rec-grid{grid-template-columns:1fr 1fr} }
+.rec{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px;transition:.16s;position:relative}
+.rec.on{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 5%, var(--card))}
+@media (prefers-color-scheme: dark){ .rec.on{border-color:#3d6ba6;background:#16283f} }
+.rec.locked{opacity:.72}
+.rec-top{display:flex;gap:9px;align-items:flex-start}
+.rec-check{
+  flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.6px solid #c3cede;background:var(--card);
+  display:grid;place-items:center;color:#fff;font-size:11px;margin-top:2px;transition:.14s;
+}
+.rec.on .rec-check{background:var(--navy);border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ .rec.on .rec-check{background:#3d6ba6;border-color:#3d6ba6} }
+.rec-name{font-size:14px;font-weight:740;letter-spacing:-0.025em;line-height:1.35}
+.rec-cat{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em;margin-top:1px}
+.rec-price{margin-left:auto;text-align:right;flex:0 0 auto;padding-left:6px}
+.rec-price .p{font-size:15px;font-weight:780;font-family:"JetBrains Mono",monospace;letter-spacing:-0.03em;white-space:nowrap}
+.rec-price .p s{font-size:10.5px;color:var(--muted);font-weight:500;margin-right:4px;text-decoration-thickness:1px}
+.rec-price .u{font-size:9.5px;color:var(--muted);font-weight:600}
+.rec-why{font-size:12px;color:var(--ink-2);margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);line-height:1.55}
+.rec-why ul{margin:0;padding-left:15px;display:grid;gap:3px}
+.rec-why li::marker{color:var(--gold)}
+.rec-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;letter-spacing:-0.01em}
+.tag.refund{background:var(--ok-bg);color:var(--ok)}
+.tag.norefund{background:var(--warn-bg);color:var(--warn)}
+.tag.perf{background:var(--info-bg);color:var(--info)}
+.tag.gate{background:var(--danger-bg);color:var(--danger)}
+.tag.soon{background:var(--gold-soft);color:var(--gold)}
+.tag.neutral{background:var(--line-2);color:var(--muted)}
+.rec-eff{font-size:11.5px;color:var(--muted);margin-top:7px}
+.rec-eff b{color:var(--ink-2);font-weight:650}
+
+/* quote bar */
+.quote{position:sticky;bottom:0;z-index:35;margin-top:14px;padding:8px 0 calc(4px + env(safe-area-inset-bottom))}
+.quote-in{
+  background:linear-gradient(150deg,#153f74,var(--navy-3));color:#fff;border-radius:15px;padding:12px 14px;
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 30px -18px rgba(0,0,0,.8);
+  border:1px solid rgba(184,137,59,.35);
+}
+.quote-in .qk{font-size:10.5px;color:#b9cbe4;letter-spacing:.04em;font-weight:600}
+.quote-in .qv{font-size:20px;font-weight:800;font-family:"JetBrains Mono",monospace;letter-spacing:-0.04em;color:#fff}
+.quote-in .qv small{font-size:11px;font-weight:600;color:#b9cbe4;margin-left:3px;font-family:Pretendard,sans-serif}
+.quote-in .qd{font-size:11px;color:#a9c0dd}
+.quote-in .sp{flex:1}
+.quote-in .qbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:650;padding:8px 12px;border-radius:10px;white-space:nowrap}
+
+/* gantt */
+.gantt-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.gantt{min-width:640px;padding:0 0 8px}
+.g-row{display:grid;grid-template-columns:190px 1fr;align-items:center;border-bottom:1px solid var(--line-2)}
+.g-row:last-child{border-bottom:0}
+.g-head{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+.g-lab{padding:9px 11px;font-size:11.5px;font-weight:650;line-height:1.35;border-right:1px solid var(--line-2)}
+.g-lab .gs{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:1px}
+.g-track{display:grid;grid-template-columns:repeat(12,1fr);position:relative;height:38px}
+.g-head .g-track{height:30px;align-items:center}
+.g-mcell{font-size:9.5px;color:var(--muted);text-align:center;font-family:"JetBrains Mono",monospace;border-left:1px solid var(--line-2);line-height:1.15}
+.g-mcell.now{color:var(--gold);font-weight:800}
+.g-mcell b{display:block;font-size:8.5px;font-weight:600;opacity:.75}
+.g-bar{
+  align-self:center;height:20px;border-radius:6px;margin:0 2px;
+  background:linear-gradient(90deg,#1a4a86,var(--navy));color:#fff;font-size:9.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;
+  box-shadow:0 2px 6px -2px rgba(14,45,92,.5);padding:0 5px;letter-spacing:0;
+}
+.g-bar.p1{background:linear-gradient(90deg,#1a4a86,var(--navy))}
+.g-bar.p2{background:linear-gradient(90deg,#2a6ba8,#1c4b80)}
+.g-bar.p3{background:linear-gradient(90deg,var(--gold),#96702c)}
+.g-bar.p4{background:linear-gradient(90deg,#5b7a9e,#3b5578)}
+.g-bar.base{background:repeating-linear-gradient(135deg,var(--line-2),var(--line-2) 6px,color-mix(in srgb,var(--line) 70%,var(--line-2)) 6px,color-mix(in srgb,var(--line) 70%,var(--line-2)) 12px);color:var(--ink-2);box-shadow:none;border:1px solid var(--line)}
+.g-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:11px;color:var(--muted)}
+.g-legend span{display:inline-flex;align-items:center;gap:5px}
+.g-legend i{width:12px;height:8px;border-radius:3px;display:inline-block}
+
+/* step table */
+.steps{margin-top:12px;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.step-no{width:22px;height:22px;border-radius:6px;background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:11px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace}
+.step-t{font-size:13px;font-weight:700;letter-spacing:-0.02em}
+.step-d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.step-m{font-size:10.5px;color:var(--gold);font-weight:700;font-family:"JetBrains Mono",monospace;margin-top:3px}
+.step-docs{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.step-docs b{color:var(--ink-2);font-weight:650}
+
+/* checklist */
+.cl-group{margin-top:10px}
+.cl-group>h4{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:.02em;margin:0 2px 6px;display:flex;align-items:center;gap:6px}
+.cl-group>h4 span{font-family:"JetBrains Mono",monospace;font-size:10px;background:var(--line-2);color:var(--muted);padding:1px 6px;border-radius:5px}
+.cl-item{display:flex;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:5px}
+.cl-box{flex:0 0 auto;width:15px;height:15px;border-radius:4px;border:1.5px solid #c3cede;margin-top:2px}
+.cl-body{min-width:0}
+.cl-name{font-size:12.5px;font-weight:650}
+.cl-why{font-size:11px;color:var(--muted);margin-top:1px;line-height:1.45}
+@media (min-width:960px){ .cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px} }
+
+/* disclaimer */
+.disc{margin-top:16px;padding:13px 14px;border-radius:12px;background:var(--line-2);border:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.65}
+.disc b{color:var(--ink-2)}
+.disc ol{margin:6px 0 0;padding-left:16px}
+
+/* ---------- consult CTA ---------- */
+.cta{
+  position:relative;overflow:hidden;margin-top:16px;padding:20px 16px 16px;border-radius:20px;color:#fff;
+  background:radial-gradient(120% 130% at 0% 0%, #1d4b8c 0%, var(--navy) 44%, var(--navy-3) 100%);
+  border:1px solid rgba(184,137,59,.42);box-shadow:var(--shadow);
+}
+.cta:after{
+  content:"";position:absolute;right:-60px;top:-70px;width:210px;height:210px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(184,137,59,.26), rgba(184,137,59,0) 68%);
+}
+.cta-kicker{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:#e8cf9f}
+.cta-title{font-size:19px;font-weight:770;letter-spacing:-0.03em;line-height:1.3;margin-top:6px}
+.cta-title em{font-style:normal;color:#f0d3a0}
+.cta-desc{font-size:12.5px;color:#c2d3ea;line-height:1.62;margin-top:7px;max-width:54ch}
+.cta-desc b{color:#fff;font-weight:650}
+.cta-btns{display:grid;gap:8px;margin-top:15px}
+@media (min-width:680px){ .cta-btns{grid-template-columns:repeat(3,1fr)} }
+.cta-btn{
+  display:flex;align-items:center;gap:10px;min-width:0;padding:11px 13px;border-radius:13px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);color:#fff;
+  text-decoration:none;transition:transform .12s ease, background .12s ease;
+}
+.cta-btn:hover{background:rgba(255,255,255,.16)}
+.cta-btn:active{transform:translateY(1px)}
+.cta-btn svg{width:19px;height:19px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cta-btn .cb-t{min-width:0;display:block}
+.cta-btn .cb-k{display:block;font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.82;line-height:1.3}
+.cta-btn .cb-v{display:block;font-size:13px;font-weight:750;letter-spacing:-0.02em;margin-top:1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cta-btn.call{background:linear-gradient(160deg,var(--gold-2),var(--gold));border-color:transparent;color:#231703}
+.cta-btn.call .cb-k{opacity:.75}
+@media (prefers-color-scheme: dark){
+  .cta-btn.call{background:linear-gradient(160deg,#efcb8f,#e0b46a);color:#241804}
+}
+.cta-foot{font-size:11px;color:#a9c0dd;margin-top:11px;line-height:1.55}
+.cta-print{display:none;margin-top:14px;padding:11px 13px;border:1pt solid #0E2D5C;border-radius:8px;font-size:9.5pt;line-height:1.6;color:#0E2D5C;break-inside:avoid}
+.cta-print b{letter-spacing:.04em}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:end center;padding:0}
+.modal-bg{position:absolute;inset:0;background:rgba(6,14,26,.55);backdrop-filter:blur(3px)}
+.modal-card{
+  position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--card);
+  border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .24s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:620px){ .modal{place-items:center} .modal-card{border-radius:18px;max-height:80vh} }
+.modal-title{font-size:16px;font-weight:760;letter-spacing:-0.025em;margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.modal-list{display:grid;gap:7px;margin-bottom:14px}
+.hist{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--card);text-align:left;width:100%}
+.hist:hover{border-color:var(--navy)}
+.hist .h-d{font-size:11px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.hist .h-l{font-size:13px;font-weight:700;margin-top:1px}
+.hist .h-x{margin-left:auto;flex:0 0 auto;color:var(--muted);font-size:15px;padding:4px 6px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.export-area{width:100%;min-height:220px;border:1px solid var(--line);border-radius:11px;padding:10px;font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.6;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:12px;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+
+/* toast */
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(24px + env(safe-area-inset-bottom));z-index:120;
+  background:#101a2c;color:#fff;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:99px;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-color-scheme: dark){ #toast{background:#eaf0f8;color:#111} }
+
+.empty{text-align:center;padding:26px 16px;color:var(--muted);font-size:12.5px}
+.print-only{display:none}
+
+/* print */
+@page{margin:12mm 10mm}
+@media print{
+  body{background:#fff;color:#000;padding:0;font-size:10.5pt}
+  .no-print,.topbar,.quiz-foot,.quote,.actions,.part-nav,.client-in input+.pen,.modal,#toast{display:none!important}
+  .print-only{display:block!important}
+  .print-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5pt solid #0E2D5C;padding-bottom:3mm;margin-bottom:5mm}
+  .print-head .pl{font-size:8.5pt;letter-spacing:.16em;color:#8a6a2c;font-weight:700}
+  .print-head .pn{font-size:14pt;font-weight:800;color:#0E2D5C;letter-spacing:-.02em;margin-top:1mm}
+  .print-head .pr{text-align:right;font-size:8.5pt;color:#555;line-height:1.6}
+  .screen.hidden{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card,.rec,.step,.warn-item,.cl-item{box-shadow:none!important;background:#fff!important;break-inside:avoid}
+  .rec.on,.opt.on{background:#fff!important}
+  .rec-grid,.q-grid,.cl-grid{grid-template-columns:1fr 1fr!important;column-gap:6mm}
+  .section-head{margin-top:6mm;break-after:avoid}
+  .res-head{margin-bottom:4mm}
+  .gantt-scroll{border:0;overflow:visible}
+  .gantt{min-width:0}
+  .g-row{break-inside:avoid}
+  .g-bar,.phase-badge,.brand-mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .disc{background:#f4f4f4!important}
+  a{color:#000;text-decoration:none}
+  .page-break{break-before:page}
+  .cta-print{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">正</div>
+      <div class="brand-txt">
+        <div class="brand-name">정도파트너스 기업진단</div>
+        <div class="brand-sub">B2B 성장 컨설팅 · 수행계획 자동 설계</div>
+      </div>
+    </div>
+    <div class="topbar-sp"></div>
+    <div class="tb-progress hidden" id="tbProgress">
+      <span id="tbPct">0%</span>
+      <span class="tb-bar"><i id="tbBar"></i></span>
+    </div>
+    <button class="icon-btn" id="btnHome" title="처음으로" aria-label="처음으로">⌂</button>
+    <button class="icon-btn" id="btnHistoryTop" title="진단 이력" aria-label="진단 이력">☰</button>
+  </div>
+</header>
+<main class="wrap">
+<!-- ============ INTRO ============ -->
+<section id="screen-intro" class="screen">
+  <div class="hero">
+    <div class="hero-kicker"><i></i>JEONGDO PARTNERS · B2B GROWTH DIAGNOSIS</div>
+    <h1>22문항 선택만 하면,<br><em>맞춤 수행계획서와 12개월 로드맵</em>이 나옵니다</h1>
+    <p class="lead">정도파트너스 전 상품(법인·인증·연구소·지원사업·R&amp;D·바우처·IP·인허가)을 기준으로 적격성을 진단하고, 상품별 정상가·패키지가와 제8조 환불 조건까지 한 번에 정리합니다. 상담 자리에서 대표님과 함께 탭하세요.</p>
+    <div class="hero-meta">
+      <span>5개 파트 · 22문항</span>
+      <span>100% 선택형</span>
+      <span>약 3~4분</span>
+      <span>오프라인 동작</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn btn-gold" id="btnStart">진단 시작 →</button>
+      <button class="btn btn-ghost" id="btnResume">이어서 하기</button>
+      <button class="btn btn-ghost" id="btnHistoryIntro">저장된 진단</button>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="sh-no">01</span><h2>이 앱이 해 주는 일</h2></div>
+  <div class="q-grid">
+    <div class="card card-pad">
+      <div style="font-weight:750;font-size:14px;margin-bottom:5px">적격성 진단</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.62">업력·업종·재무·기술·인증·목표를 조합해 상품별 적격 여부와 <b style="color:var(--ink)">지금 신청 가능한 것 / 조건 충족 후 가능한 것</b>을 구분합니다.</div>
+    </div>
+    <div class="card card-pad">
+      <div style="font-weight:750;font-size:14px;margin-bottom:5px">맞춤 수행계획</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.62">Phase 1(즉시)~Phase 4(장기)로 우선순위를 잡고, 상품별 정상가·패키지가와 <b style="color:var(--ink)">제8조 환불 가능 여부</b>를 배지로 표시합니다.</div>
+    </div>
+    <div class="card card-pad">
+      <div style="font-weight:750;font-size:14px;margin-bottom:5px">12개월 로드맵</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.62">1M~12M 간트 타임라인과 단계별 수행 내용·필요 서류·핵심 산출물을 자동 배치합니다.</div>
+    </div>
+    <div class="card card-pad">
+      <div style="font-weight:750;font-size:14px;margin-bottom:5px">현장 전달용 출력</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.62">결과 전체 복사·마크다운 저장·인쇄(PDF)로 상담 당일 문서를 바로 전달합니다.</div>
+    </div>
+  </div>
+
+  <div class="disc" style="margin-top:18px">
+    <b>먼저 확인해 주세요</b> — 이 진단은 상담용 1차 스크리닝입니다. 실제 신청 가능 여부·지원 규모는 공고 원문, 기업의 세부 재무·기술 자료, 심사 결과에 따라 달라집니다. 정도파트너스는 <b>지원금 선정이나 인증 통과를 보장하지 않습니다.</b> 표시 금액은 계약서 별지 1의 공식 정상가·패키지 할인가이며 <b>모두 VAT 별도</b>입니다. 관납료·심사료·변리사·시험분석 등 외부 실비는 별도입니다.
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="screen-quiz" class="screen hidden">
+  <div class="quiz-top">
+    <div>
+      <div class="quiz-part-title" id="partKicker">PART 1 · 기업 기본</div>
+      <div class="quiz-title" id="partTitle">기업 기본·업력·형태</div>
+    </div>
+    <div class="quiz-count" id="quizCount">0 / 22 응답</div>
+  </div>
+  <div class="pbar"><i id="pbarFill"></i></div>
+  <div class="part-nav" id="partNav"></div>
+  <div class="q-grid" id="qGrid"></div>
+  <div class="foot-note" id="footNote"></div>
+  <div class="quiz-foot no-print">
+    <div class="quiz-foot-in">
+      <button class="btn sm" id="btnPrev">← 이전</button>
+      <button class="btn sm btn-outline" id="btnSaveDraft">임시저장</button>
+      <span class="sp"></span>
+      <button class="btn sm btn-primary" id="btnNext">다음 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="screen-result" class="screen hidden">
+  <div class="print-only print-head">
+    <div><div class="pl">JEONGDO PARTNERS</div><div class="pn">기업 진단 · 12개월 수행계획</div></div>
+    <div class="pr"><b id="printClient">고객사</b><br>정도파트너스 서울동부본부 · 이재호 팀장<br><span id="printDate"></span></div>
+  </div>
+  <div class="res-head">
+    <div>
+      <div class="quiz-part-title" style="margin-bottom:4px">DIAGNOSIS REPORT</div>
+      <div class="res-title" id="resTitle">기업 진단 결과<small id="resMeta"></small></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" class="no-print">
+      <label class="client-in">고객사명 <input id="clientName" type="text" placeholder="(주)기업명" maxlength="30" autocomplete="off"> </label>
+      <button class="icon-btn" id="btnHistoryResult" title="진단 이력" aria-label="진단 이력">☰</button>
+    </div>
+  </div>
+
+  <div class="stat-row" id="statRow"></div>
+
+  <div class="section-head"><span class="sh-no">1</span><h2>기업 진단 요약</h2><span class="sh-sub">입력 조건 기준</span></div>
+  <div class="q-grid">
+    <div class="card card-pad">
+      <div class="profile-chips" id="profileChips"></div>
+      <div class="kv-list" id="profileKv" style="margin-top:14px"></div>
+    </div>
+    <div class="card card-pad">
+      <div style="font-size:12px;font-weight:750;color:var(--muted);letter-spacing:.02em;margin-bottom:9px">적격성 종합 진단</div>
+      <div id="eligibleBody" style="font-size:13px;line-height:1.7"></div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="sh-no">!</span><h2>핵심 경고 · 체크포인트</h2><span class="sh-sub">계약 전 반드시 확인</span></div>
+  <div id="warnList"></div>
+
+  <div class="section-head page-break"><span class="sh-no">2</span><h2>맞춤 추천 상품 &amp; 우선순위</h2><span class="sh-sub">체크하면 견적이 계산됩니다</span></div>
+  <div class="foot-note no-print" style="margin:-4px 4px 4px">상품을 탭해 선택·해제하면 아래 견적이 실시간으로 바뀝니다. 금액은 <b>패키지 할인가</b> 기준이며 VAT 별도입니다.</div>
+  <div id="phaseWrap"></div>
+
+  <div class="quote no-print">
+    <div class="quote-in">
+      <div>
+        <div class="qk">선택 상품 견적 합계 (VAT 별도)</div>
+        <div class="qv" id="qTotal">0<small>원</small></div>
+      </div>
+      <div class="qd" id="qDetail"></div>
+      <div class="sp"></div>
+      <button class="qbtn" id="btnQuoteTop">정상가로 보기</button>
+    </div>
+  </div>
+
+  <div class="section-head page-break"><span class="sh-no">3</span><h2>12개월 수행계획 · 로드맵</h2><span class="sh-sub">선택 상품 기준 자동 배치</span></div>
+  <div class="gantt-scroll">
+    <div class="gantt" id="gantt"></div>
+  </div>
+  <div class="g-legend" id="ganttLegend"></div>
+  <div class="steps" id="stepList"></div>
+
+  <div class="section-head page-break"><span class="sh-no">4</span><h2>맞춤형 준비서류 체크리스트</h2><span class="sh-sub" id="docCount"></span></div>
+  <div id="docWrap"></div>
+
+  <div class="section-head"><span class="sh-no">5</span><h2>영업 현장 액션</h2></div>
+  <div class="card card-pad no-print">
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn btn-primary" id="btnCopyAll">결과 전체 복사</button>
+      <button class="btn" id="btnExportMd">마크다운 저장</button>
+      <button class="btn" id="btnPrint">인쇄 · PDF</button>
+      <button class="btn" id="btnEdit">답변 수정</button>
+      <button class="btn" id="btnSaveHistory">이 진단 저장</button>
+      <button class="btn btn-outline" id="btnNewDiag">새 진단 시작</button>
+    </div>
+    <div style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6">‘이 진단 저장’은 이 기기 브라우저(localStorage)에 남습니다. 다른 기기와 공유하려면 ‘결과 전체 복사’나 ‘마크다운 저장’을 쓰세요. 인쇄 창이 열리지 않는 화면에서는 ‘마크다운 저장’으로 전달하시면 됩니다.</div>
+  </div>
+
+  <div class="cta no-print" id="consultCta">
+    <div class="cta-kicker">NEXT STEP · CONSULTING</div>
+    <div class="cta-title">내 기업 맞춤 상담 · <em>1차 수행계획서 문의</em></div>
+    <div class="cta-desc">진단 결과를 그대로 보고 더 정확한 견적·지원사업 조합을 잡고 싶으시면 편한 방법으로 연락 주세요. 위 <b>‘결과 전체 복사’</b>로 정리한 내용을 함께 보내주시면 상담이 훨씬 빠릅니다.</div>
+    <div class="cta-btns">
+      <a class="cta-btn call" href="tel:010-6288-9361" aria-label="전화 상담 010-6288-9361">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.25 11 11 0 0 0 3.48.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.22.19 2.4.55 3.5a1 1 0 0 1-.25 1.02z"/></svg>
+        <span class="cb-t"><span class="cb-k">전화 상담</span><span class="cb-v">010-6288-9361</span></span>
+      </a>
+      <a class="cta-btn" href="sms:010-6288-9361" aria-label="문자 상담 010-6288-9361">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6A1.6 1.6 0 0 1 5.6 4h12.8A1.6 1.6 0 0 1 20 5.6v8.8a1.6 1.6 0 0 1-1.6 1.6H9.4L5 19.4V5.6z"/><path d="M8.2 8.6h7.6M8.2 11.8h5"/></svg>
+        <span class="cb-t"><span class="cb-k">문자 상담</span><span class="cb-v">010-6288-9361</span></span>
+      </a>
+      <a class="cta-btn" href="mailto:fashimade@naver.com" aria-label="메일 상담 fashimade@naver.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="1.6"/><path d="m4.2 6.8 7.8 5.6 7.8-5.6"/></svg>
+        <span class="cb-t"><span class="cb-k">메일 상담</span><span class="cb-v">fashimade@naver.com</span></span>
+      </a>
+    </div>
+    <div class="cta-foot">정도파트너스 서울동부본부 · 이재호 팀장</div>
+  </div>
+
+  <div class="cta-print">
+    <b>상담 문의</b> — 전화·문자 010-6288-9361 · 메일 fashimade@naver.com<br>
+    진단 결과를 보내주시면 기업 조건에 맞는 1차 수행계획서와 견적을 정리해 드립니다. 정도파트너스 서울동부본부 · 이재호 팀장
+  </div>
+
+  <div class="disc" id="disclaimer"></div>
+</section>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-bg" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-title" id="modalTitle">제목</div>
+    <div class="modal-sub" id="modalSub"></div>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== 1. DATA ===================== */
+"use strict";
+
+/* ---------- utilities ---------- */
+const has = (arr, v) => Array.isArray(arr) && arr.indexOf(v) > -1;
+const someOf = (arr, vs) => Array.isArray(arr) && vs.some(v => arr.indexOf(v) > -1);
+function inSet(a, k, list){ return list.indexOf(a[k]) > -1; }
+const AGE3 = ['lt1','1to3'];
+const AGE7 = ['lt1','1to3','3to5','5to7'];
+
+/* ---------- 기준 데이터: 별지 1 공식 단가 (VAT 별도) ---------- */
+const PRODUCTS = [
+  { id:'corporate', name:'신규법인 설립·경영기반', cat:'설립·기반', normal:300, pkg:150, refund:'na', phase:1, m:[1,3],
+    task:'법인 설립·업종코드 설계 및 사업자등록', out:'정관·사업자등록증·업종 설계표',
+    why:'개인사업자에서 법인으로 전환하면 법인세 과표 구간, 신용·입찰 자격, 투자유치 기반이 동시에 바뀝니다.',
+    effect:'법인 자금조달·공공입찰 기반 확보, 대표 개인 리스크 분리',
+    docs:['법인 설립 정관·발기인 총회 의사록','본점 소재지 임대차계약서','자본금 납입 증명서'],
+    rules:[
+      {w:32,x:a=>a.form==='prep',y:'법인 설립 예정 — 설립 단계부터 자본금·업종·지배구조를 설계해야 합니다'},
+      {w:22,x:a=>a.form==='sole',y:'개인사업자 — 법인 전환 시 세율·신용·입찰 기반이 달라집니다'},
+      {w:12,x:a=>a.form==='both',y:'법인·개인 병행 — 자금 흐름과 역할 분리 정리가 필요합니다'},
+      {w:20,x:a=>inSet(a,'revenue',['3to5','5to10','10to30','gt30']),y:'매출 규모상 법인 전환 실익이 큰 구간입니다'},
+      {w:30,x:a=>a.goal==='expand',y:'1순위 과제가 사업 확장·신규법인'},
+      {w:16,x:a=>has(a.goals,'corp'),y:'추가 목표에 법인 설립·전환이 포함'},
+      {w:10,x:a=>inSet(a,'employees',['5to9','10to19','20to49','gt50']),y:'상시근로자 5인 이상 — 법인 인사·세무 관리 필요'}
+    ]},
+
+  { id:'policy_loan', name:'정책자금 신청 자문', cat:'자금조달', normal:300, pkg:200, refund:'none', phase:1, m:[1,2],
+    note:'승인 여부와 무관한 정액 자문',
+    task:'정책자금 사전진단·자금용도 설계 및 신청', out:'자금 신청서·사업계획서·자금사용계획',
+    why:'운전·시설자금을 저금리 정책자금으로 돌리면 이자비용과 만기 구조가 함께 개선됩니다.',
+    effect:'고금리 대환·운전자금 확보, 연 이자 절감',
+    docs:['사업자등록증·법인등기부등본','최근 2개년 부가세 과세표준증명원','3개년 재무제표(결산서)','금융거래확인서(부채 현황)','사업장 임대차계약서','자금사용계획서'],
+    rules:[
+      {w:30,x:a=>a.goal==='fund',y:'1순위 과제가 자금 확보'},
+      {w:18,x:a=>has(a.goals,'policy'),y:'추가 목표에 정책자금·융자 포함'},
+      {w:20,x:a=>inSet(a,'scale',['30to100','100to300','300to500','gt500']),y:'희망 조달 규모가 정책자금 심사 구간에 들어옵니다'},
+      {w:15,x:a=>a.credit==='clean',y:'체납·연체 없음 — 심사 리스크가 낮습니다'},
+      {w:-45,x:a=>a.credit==='taxDue',y:'국세·지방세 체납은 신청 자체가 제한됩니다'},
+      {w:-30,x:a=>a.credit==='overdue',y:'금융 연체 이력은 심사 감점 요인'},
+      {w:-18,x:a=>a.credit==='low',y:'신용 7등급 이하는 보증 심사 난이도가 높습니다'},
+      {w:20,x:a=>a.debt==='gt1_high',y:'1억 이상·연 9% 이상 고금리 — 대환 효과가 가장 큽니다'},
+      {w:12,x:a=>a.debt==='lt1_high',y:'연 9% 이상 고금리 부채 — 대환 검토 대상'},
+      {w:15,x:a=>inSet(a,'revenue',['1to3','3to5','5to10','10to30','gt30']),y:'매출 실적이 있어 상환능력 입증이 가능합니다'},
+      {w:-12,x:a=>a.revenue==='none',y:'매출이 없는 초기 기업은 정책자금 심사가 제한적입니다'}
+    ]},
+
+  { id:'grant', name:'정부지원사업 (보조금)', cat:'지원사업', normal:400, pkg:300, refund:'none', perf:true, phase:3, m:[3,4],
+    task:'공고 분석·사업계획서 작성 및 접수 대응', out:'사업계획서·신청서·발표자료',
+    why:'보조금은 자부담 대비 회수율이 높아 성장 단계에서 가장 먼저 검토할 자금원입니다.',
+    effect:'사업화 자금 확보 + 정부 과제 이력(후속 R&D·인증 가점)',
+    docs:['사업계획서·신청서','사업자등록증·중소기업확인서','3개년 재무제표','자부담 확보 증빙','고용·매출 실적 증빙'],
+    rules:[
+      {w:28,x:a=>has(a.goals,'grant'),y:'추가 목표에 정부지원사업 포함'},
+      {w:14,x:a=>a.goal==='fund',y:'1순위 과제가 자금 확보'},
+      {w:14,x:a=>a.goal==='market',y:'1순위 과제가 판로·수출 — 사업화 과제와 결이 맞습니다'},
+      {w:10,x:a=>a.goal==='tech',y:'1순위 과제가 기술개발'},
+      {w:18,x:a=>a.tech==='mass',y:'자체 개발 제품·기술 보유 — 기술성 평가에 유리'},
+      {w:16,x:a=>a.tech==='proto',y:'개발 중인 기술이 있어 사업화 과제로 구성 가능'},
+      {w:12,x:a=>inSet(a,'grants',['none','retry','failOnly']),y:'수혜 이력이 적어 신규 과제로 접수 가능'},
+      {w:12,x:a=>inSet(a,'employees',['1to4','5to9','10to19','20to49','gt50']),y:'고용 실적이 가점 요인'},
+      {w:12,x:a=>inSet(a,'revenue',['1to3','3to5','5to10','10to30']),y:'매출 규모가 신청 구간에 적합'},
+      {w:-35,x:a=>a.credit==='taxDue',y:'체납 시 지원사업 접수가 사실상 불가합니다'},
+      {w:-25,x:a=>a.credit==='overdue',y:'연체 이력은 지원사업 심사에서 감점'}
+    ]},
+
+  { id:'rnd', name:'정부 R&D 과제', cat:'R&D', normal:1000, pkg:600, refund:'none', perf:true, phase:3, m:[5,5],
+    task:'R&D 과제기획·연구개발계획서 작성 및 협약', out:'연구개발계획서·기술개발 로드맵',
+    why:'기술개발 과제는 지원 규모가 가장 크고, 연구소·특허와 함께 쓰면 승인 근거가 두터워집니다.',
+    effect:'개발비 수억 원대 확보, 기술사업화 속도 향상',
+    docs:['연구개발계획서','기업부설연구소 인정서(보유 시)','특허·기술 실적 증빙','연구전담인력 이력·학위증명','자부담 확보 계획'],
+    rules:[
+      {w:28,x:a=>has(a.goals,'rnd'),y:'추가 목표에 정부 R&D 포함'},
+      {w:12,x:a=>a.goal==='tech',y:'1순위 과제가 기술개발·R&D'},
+      {w:22,x:a=>a.tech==='mass',y:'양산·출시된 자체 기술 — 과제 신뢰도가 높습니다'},
+      {w:18,x:a=>a.tech==='proto',y:'개발 중 기술 — R&D 과제로 고도화 가능'},
+      {w:8,x:a=>a.tech==='outsourced',y:'위탁·공동개발 경험 — 공동연구 형태로 접근 가능'},
+      {w:18,x:a=>a.rnd==='2plus',y:'연구전담인력 2명 이상 — 연구조직 요건 충족'},
+      {w:12,x:a=>a.rnd==='1',y:'연구전담인력 1명 보유'},
+      {w:-10,x:a=>a.rnd==='0',y:'연구전담인력이 없어 과제 구조 설계가 필요합니다'},
+      {w:14,x:a=>inSet(a,'revenue',['3to5','5to10','10to30','gt30']),y:'매출·투자 여력이 있어 자부담 계획 수립이 가능'},
+      {w:12,x:a=>has(a.ip,'patent_reg'),y:'등록특허 보유 — 기술성 평가 가점'},
+      {w:8,x:a=>has(a.ip,'patent_app'),y:'출원특허 보유 — 기술성 근거 자료'},
+      {w:-20,x:a=>a.credit==='taxDue',y:'체납 시 R&D 협약 진행이 불가합니다'}
+    ]},
+
+  { id:'voucher', name:'정부바우처 (수출·마케팅·DX)', cat:'지원사업', normal:300, pkg:200, refund:'none', phase:2, m:[4,3],
+    task:'바우처 선정·수행기관 매칭 및 정산', out:'바우처 신청서·수행계획·정산보고',
+    why:'바우처는 외부 서비스(디자인·홍보·수출·DX)를 정부 예산으로 사 오는 구조라 체감이 빠릅니다.',
+    effect:'마케팅·수출·시스템 구축 비용의 50~70% 절감',
+    docs:['바우처 신청서','수행기관 견적서','수출 실적·인증 증빙','자부담 확보 증빙'],
+    rules:[
+      {w:28,x:a=>has(a.goals,'voucher'),y:'추가 목표에 바우처 포함'},
+      {w:18,x:a=>a.goal==='market',y:'1순위 과제가 판로·수출'},
+      {w:14,x:a=>inSet(a,'revenue',['3to5','5to10','10to30']),y:'매출 구간이 바우처 지원 대상에 적합'},
+      {w:10,x:a=>inSet(a,'employees',['1to4','5to9','10to19','20to49','gt50']),y:'고용 실적이 가점 요인'},
+      {w:8,x:a=>inSet(a,'industry',['sw','retail','service','mfg']),y:'업종이 바우처 사업(수출·DX·마케팅)과 맞습니다'},
+      {w:10,x:a=>inSet(a,'grants',['failOnly','retry']),y:'탈락 이력 — 사업계획 보강으로 재도전 가능'},
+      {w:8,x:a=>a.grants==='4plus',y:'지원사업 수행 경험 다수 — 수행기관·정산 이해도 높음'},
+      {w:8,x:a=>a.revenue==='1to3',y:'매출 1~3억 구간은 바우처 초기 수혜 구간'}
+    ]},
+
+  { id:'mou', name:'대학·연구기관 MOU', cat:'기술협력', normal:200, pkg:150, refund:'na', phase:2, m:[2,3],
+    task:'대학·연구기관 기술협력 MOU 체결', out:'MOU 협약서·공동연구 계획',
+    why:'MOU는 단독으로도 홍보·신뢰 자료가 되고, 공동개발 과제의 사전 요건으로 쓰입니다.',
+    effect:'기술 신뢰도 확보, 공동 R&D·정부과제 컨소시엄 기반',
+    docs:['기업 소개서·기술 요약','협력 과제 개요','기관 담당자 협의 기록'],
+    rules:[
+      {w:26,x:a=>inSet(a,'tech',['proto','outsourced']),y:'개발 중이거나 공동개발 경험 — 협력 과제를 만들 수 있습니다'},
+      {w:14,x:a=>someOf(a.goals,['rnd','ip','lab']),y:'추가 목표에 기술·IP·연구소 포함'},
+      {w:10,x:a=>inSet(a,'ip',['none']),y:'지재권 공백 — 공동연구로 기술 근거를 만들 수 있습니다'},
+      {w:10,x:a=>inSet(a,'industry',['sw','mfg','medical']),y:'업종상 대학 기술이전·공동개발 수요가 있습니다'},
+      {w:8,x:a=>inSet(a,'employees',['1to4','5to9','10to19']),y:'소규모 조직 — 외부 연구역량 보완 효과'}
+    ]},
+
+  { id:'patent_prov', name:'특허 가출원', cat:'지식재산', normal:250, pkg:150, refund:'na', phase:1, m:[1,2],
+    task:'특허 가출원(명세서 작성·출원)', out:'출원번호·명세서 초안',
+    why:'가출원은 출원번호를 먼저 확보해 두는 단계로, 1년 안에 정규출원으로 우선권을 주장할 수 있습니다.',
+    effect:'기술 보호 시점 확보, 지원사업·투자에서 기술 근거 자료',
+    docs:['발명 설명서·도면','선행기술 조사 메모','출원인 정보'],
+    rules:[
+      {w:26,x:a=>inSet(a,'tech',['mass','proto']),y:'자체 기술이 있어 출원 대상이 명확합니다'},
+      {w:20,x:a=>inSet(a,'ip',['none']),y:'보유 지재권 없음 — 가장 먼저 확보할 항목'},
+      {w:28,x:a=>has(a.goals,'ip'),y:'추가 목표에 특허·지재권 포함'},
+      {w:10,x:a=>inSet(a,'industry',['sw','mfg','medical']),y:'업종상 특허 출원 수요가 높습니다'},
+      {w:8,x:a=>a.goal==='tech',y:'1순위 과제가 기술개발'}
+    ]},
+
+  { id:'patent_reg', name:'특허 등록 (정규출원·심사)', cat:'지식재산', normal:300, pkg:300, refund:'na', phase:2, m:[4,5],
+    task:'정규출원·심사청구 및 등록', out:'등록특허증',
+    why:'출원 상태 특허를 등록까지 끌고 가면 평가·입찰·투자에서 ‘등록특허’로 인정됩니다.',
+    effect:'독점권 확보, 기술평가 등급 상향',
+    docs:['출원서·명세서 원본','심사청구서','보정서·의견서'],
+    rules:[
+      {w:40,x:a=>has(a.ip,'patent_app'),y:'출원특허 보유 — 심사청구·등록 단계만 남았습니다'},
+      {w:20,x:a=>has(a.goals,'ip'),y:'추가 목표에 지재권 포함'},
+      {w:10,x:a=>inSet(a,'tech',['mass','proto']),y:'기술 실체가 있어 등록 가능성이 높습니다'},
+      {w:5,x:a=>has(a.ip,'patent_reg'),y:'이미 등록특허 보유 — 추가 등록 검토'}
+    ]},
+
+  { id:'lab', name:'기업부설연구소·연구개발전담부서', cat:'연구조직', normal:200, pkg:150, refund:'full', phase:1, m:[2,3],
+    task:'기업부설연구소·전담부서 설립 신고', out:'연구소 인정서·세액공제 기반',
+    why:'연구소·전담부서가 있으면 연구·인력개발비 세액공제와 R&D 과제 신청 자격이 열립니다.',
+    effect:'연구개발비 세액공제, R&D·바우처 신청 자격',
+    docs:['연구전담인력 이력서·학위증명','연구시설·장비 목록','연구개발 계획서','4대보험 가입자명부'],
+    gate:a=>has(a.certs,'lab')?'보유 중':'',
+    rules:[
+      {w:24,x:a=>inSet(a,'tech',['mass','proto']),y:'자체 기술개발을 하고 있어 연구조직 실체가 있습니다'},
+      {w:24,x:a=>a.rnd==='2plus',y:'연구전담인력 2명 이상 — 요건 충족'},
+      {w:18,x:a=>a.rnd==='1',y:'연구전담인력 1명 — 요건 충족 가능'},
+      {w:6,x:a=>a.rnd==='0',y:'전담인력이 없어 인력 구성부터 설계해야 합니다'},
+      {w:28,x:a=>has(a.goals,'lab'),y:'추가 목표에 연구소·전담부서 포함'},
+      {w:10,x:a=>inSet(a,'revenue',['1to3','3to5','5to10','10to30','gt30']),y:'매출이 있어 세액공제 실익이 발생합니다'},
+      {w:10,x:a=>inSet(a,'industry',['mfg','sw']),y:'업종상 연구소 인정 가능성이 높습니다'},
+      {w:8,x:a=>inSet(a,'employees',['5to9','10to19','20to49','gt50']),y:'인력 여유가 있어 전담 지정이 수월합니다'}
+    ]},
+
+  { id:'venture', name:'벤처기업 확인', cat:'인증·확인', normal:300, pkg:250, refund:'full', phase:2, m:[3,4],
+    task:'벤처기업 확인(기술성·연구개발·혁신성장 유형) 심사 대응', out:'벤처기업확인서',
+    why:'벤처확인은 법인세 감면, 주식매수선택권, 정책자금·입찰 가점으로 이어지는 기본 인증입니다.',
+    effect:'법인세 감면·벤처나라 입점·정책자금 가점',
+    docs:['벤처기업확인 신청서','사업계획서·기술설명서','재무제표','연구개발·투자 실적 증빙'],
+    gate:a=>has(a.certs,'venture')?'보유 중':'',
+    rules:[
+      {w:26,x:a=>inSet(a,'tech',['mass','proto']),y:'기술기반 기업 — 벤처확인 유형(연구개발·혁신성장)에 적합'},
+      {w:16,x:a=>inSet(a,'revenue',['3to5','5to10','10to30','gt30']),y:'매출·성장 지표가 심사 자료로 쓰입니다'},
+      {w:12,x:a=>someOf(a.ip,['patent_reg','patent_app','utility','copyright']),y:'지재권 보유 — 기술성 평가 근거'},
+      {w:12,x:a=>has(a.goals,'cert'),y:'추가 목표에 인증·확인서 포함'},
+      {w:10,x:a=>someOf(a.goals,['policy','grant','voucher']),y:'자금·지원사업 목표 — 벤처확인이 가점으로 작동'},
+      {w:8,x:a=>inSet(a,'employees',['5to9','10to19','20to49','gt50']),y:'조직 규모가 심사 대응에 유리'}
+    ]},
+
+  { id:'mainbiz', name:'메인비즈 (경영혁신형)', cat:'인증·확인', normal:400, pkg:300, refund:'full', phase:3, m:[6,3],
+    req:'업력 3년 이상',
+    task:'메인비즈 경영혁신 평가 대응', out:'메인비즈 확인서',
+    why:'경영혁신형 인증은 금리·보증료 우대와 공공입찰 가점으로 이어집니다.',
+    effect:'금리·보증료 우대, 공공입찰·판로 가점',
+    docs:['메인비즈 신청서','경영혁신 실적 증빙','3개년 재무제표','조직·인사·마케팅 혁신 자료'],
+    gate:a=>has(a.certs,'mainbiz')?'보유 중':'',
+    rules:[
+      {w:26,x:a=>a.age==='3to5',y:'업력 3~5년 — 신청 요건 충족'},
+      {w:22,x:a=>inSet(a,'age',['5to7','7to10','gt10']),y:'업력 5년 이상 — 실적 자료가 충분'},
+      {w:14,x:a=>inSet(a,'revenue',['3to5','5to10','10to30','gt30']),y:'매출 규모가 평가에 유리'},
+      {w:12,x:a=>inSet(a,'employees',['5to9','10to19','20to49','gt50']),y:'조직 규모가 경영혁신 평가에 유리'},
+      {w:14,x:a=>inSet(a,'industry',['service','retail','other']),y:'서비스·유통업 — 경영혁신형이 특히 적합'},
+      {w:12,x:a=>has(a.goals,'cert'),y:'추가 목표에 인증·확인서 포함'}
+    ]},
+
+  { id:'innobiz', name:'이노비즈 (기술혁신형)', cat:'인증·확인', normal:400, pkg:300, refund:'full', phase:3, m:[6,3],
+    req:'업력 3년 이상',
+    task:'이노비즈 기술혁신 평가 대응', out:'이노비즈 확인서',
+    why:'기술혁신형 인증은 기술보증 한도·금리 우대와 정부과제 가점의 핵심 카드입니다.',
+    effect:'기술보증 한도 상향, 정책자금·R&D 가점',
+    docs:['이노비즈 신청서','기술혁신 실적 증빙','특허·인증 사본','연구인력 현황','3개년 재무제표'],
+    gate:a=>has(a.certs,'innobiz')?'보유 중':'',
+    rules:[
+      {w:24,x:a=>a.age==='3to5',y:'업력 3~5년 — 신청 요건 충족'},
+      {w:20,x:a=>inSet(a,'age',['5to7','7to10','gt10']),y:'업력 5년 이상 — 기술 실적 축적'},
+      {w:20,x:a=>inSet(a,'tech',['mass','proto']),y:'자체 기술개발 실적 보유'},
+      {w:14,x:a=>inSet(a,'rnd',['2plus','1']),y:'연구전담인력 보유 — 기술혁신 평가 유리'},
+      {w:14,x:a=>inSet(a,'industry',['mfg','sw']),y:'제조·SW 업종 — 기술혁신형 적합'},
+      {w:12,x:a=>someOf(a.ip,['patent_reg','patent_app','utility']),y:'특허 보유 — 기술성 근거'},
+      {w:12,x:a=>has(a.goals,'cert'),y:'추가 목표에 인증·확인서 포함'}
+    ]},
+
+  { id:'iso', name:'ISO 인증 (9001·14001·45001)', cat:'인증·확인', normal:300, pkg:250, refund:'full', phase:3, m:[5,4],
+    note:'인증 1건 기준 · 복수 취득 시 협의',
+    task:'ISO 인증 심사 대응(품질·환경·안전)', out:'ISO 인증서',
+    why:'발주처·입찰에서 요구하는 기본 요건이고, 공장·대기업 납품 심사에서도 먼저 확인됩니다.',
+    effect:'대기업·공공 발주 자격, 공장·납품 심사 대응',
+    docs:['품질매뉴얼·절차서','공정도·조직도','내부심사·시정조치 기록','설비·검사 장비 목록'],
+    gate:a=>has(a.certs,'iso')?'보유 중':'',
+    rules:[
+      {w:24,x:a=>a.industry==='mfg',y:'제조업 — 발주처가 ISO를 요구하는 경우가 많습니다'},
+      {w:14,x:a=>inSet(a,'industry',['construction','food','cosmetic']),y:'업종상 인증 요구가 있는 분야입니다'},
+      {w:12,x:a=>inSet(a,'industry',['service','retail','sw']),y:'서비스·유통·SW — 발주처가 ISO를 요구하는 경우가 있습니다'},
+      {w:14,x:a=>inSet(a,'site',['ownFactory','rentFactory']),y:'공장 보유 — 심사 대상 공정이 명확합니다'},
+      {w:14,x:a=>inSet(a,'employees',['5to9','10to19','20to49','gt50']),y:'인력 규모상 문서체계 운영이 가능합니다'},
+      {w:12,x:a=>has(a.goals,'permit'),y:'추가 목표에 인허가·생산기반 포함'},
+      {w:10,x:a=>a.goal==='market',y:'1순위 과제가 판로·입찰 — ISO가 입찰 요건'}
+    ]},
+
+  { id:'factory', name:'공장등록', cat:'인허가·생산기반', normal:500, pkg:300, refund:'full', phase:2, m:[3,4],
+    task:'공장등록(공장건축물·설비 요건) 신청', out:'공장등록증',
+    why:'공장등록이 없으면 정책자금 시설자금, 산업단지 입주, 지방세 감면에서 불이익이 생깁니다.',
+    effect:'시설자금·지방세 감면, 공장 인증·HACCP 전제조건',
+    docs:['공장건축물대장','토지·건축물 등기부등본','공장배치도·설비 목록','가동계획서'],
+    rules:[
+      {w:28,x:a=>inSet(a,'industry',['mfg','food','cosmetic']),y:'제조업 — 공장등록 대상'},
+      {w:22,x:a=>a.site==='rentFactory',y:'임차 공장 — 등록 미완료 상태로 정비가 필요합니다'},
+      {w:8,x:a=>a.site==='ownFactory',y:'자가 공장 — 등록·변경 정비 검토'},
+      {w:18,x:a=>inSet(a,'production',['self','oem']),y:'직접·위탁 생산 — 생산시설 요건 확인 필요'},
+      {w:26,x:a=>a.goal==='permit',y:'1순위 과제가 인허가·생산기반'},
+      {w:12,x:a=>has(a.goals,'permit'),y:'추가 목표에 인허가 포함'}
+    ]},
+
+  { id:'haccp', name:'HACCP 인증', cat:'인허가·생산기반', normal:500, pkg:300, refund:'full', phase:3, m:[6,4],
+    task:'HACCP 선행요건·관리기준 수립 및 심사', out:'HACCP 인증서',
+    why:'식품은 HACCP 유무로 납품·입점 가능 여부가 갈립니다. 대형 유통 입점의 전제조건입니다.',
+    effect:'대형마트·급식·수출 납품 자격',
+    docs:['식품제조가공업 신고증','선행요건 관리기준서','시설배치도·공정흐름도','자가품질검사 성적서','위생교육 이수증'],
+    rules:[
+      {w:38,x:a=>has(a.permits,'haccp'),y:'HACCP 적용 대상 업종'},
+      {w:30,x:a=>a.industry==='food',y:'식품 제조·가공 — HACCP이 납품 요건'},
+      {w:20,x:a=>has(a.permits,'food'),y:'식품제조·가공업 영위 — 인증 연계'},
+      {w:10,x:a=>inSet(a,'production',['self','oem']),y:'생산 방식상 위생관리 체계가 필요합니다'},
+      {w:10,x:a=>a.goal==='permit',y:'1순위 과제가 인허가·생산기반'}
+    ]},
+
+  { id:'food', name:'식품제조·가공업 인허가', cat:'인허가·생산기반', normal:350, pkg:300, refund:'full', phase:1, m:[2,2],
+    task:'식품제조·가공업 신고·시설기준 대응', out:'영업등록증',
+    why:'식품을 만들어 팔려면 업종 신고가 먼저입니다. 없이 유통하면 행정처분 대상입니다.',
+    effect:'합법적 제조·유통, HACCP·바우처 신청 전제조건',
+    docs:['식품제조가공업 신고서','시설배치도·설비 목록','위생교육 이수증','수질검사 성적서(해당 시)'],
+    rules:[
+      {w:38,x:a=>a.industry==='food',y:'식품 제조·가공이 주업종'},
+      {w:30,x:a=>has(a.permits,'food'),y:'식품제조·가공업 인허가 대상'},
+      {w:10,x:a=>inSet(a,'production',['self','oem']),y:'생산 방식상 제조 신고가 필요합니다'},
+      {w:12,x:a=>a.goal==='permit',y:'1순위 과제가 인허가·생산기반'}
+    ]},
+
+  { id:'steel', name:'철강구조물 3급 인증', cat:'인허가·생산기반', normal:450, pkg:350, refund:'full', phase:3, m:[4,5],
+    task:'철강구조물 제작·설치능력 3급 평가 대응', out:'철강구조물 인증서',
+    why:'건축구조물 발주에서 요구되는 제작능력 인증으로, 없으면 입찰 자체가 막힙니다.',
+    effect:'건축구조물 제작·설치 입찰 자격',
+    docs:['공장·설비 목록','기술인력 현황','용접·검사 장비 증빙','품질관리 기준서'],
+    rules:[
+      {w:40,x:a=>has(a.permits,'steel'),y:'철강구조물 업종 — 인증 대상'},
+      {w:30,x:a=>a.industry==='construction',y:'건설·건축자재 — 인증 수요가 큽니다'},
+      {w:12,x:a=>a.production==='self',y:'직접 제조 — 설비·기술인력 요건 확인 필요'},
+      {w:10,x:a=>a.goal==='permit',y:'1순위 과제가 인허가·생산기반'}
+    ]},
+
+  { id:'gmp_med', name:'의료기기·의약외품 GMP', cat:'인허가·생산기반', normal:650, pkg:500, refund:'full', phase:4, m:[7,5],
+    task:'의료기기·의약외품 GMP 적합성 인정 대응', out:'GMP 적합 인정서',
+    why:'의료기기·의약외품은 GMP 없이는 제조·판매가 불가능합니다. 허가의 전제조건입니다.',
+    effect:'제조·판매 허가, 해외 수출 기반',
+    docs:['제조시설·설비 목록','품질관리 기준서','시험성적서','책임기술자 자격 증빙'],
+    rules:[
+      {w:40,x:a=>a.industry==='medical',y:'의료기기·의약품 업종 — GMP 필수'},
+      {w:32,x:a=>has(a.permits,'medical'),y:'의료기기·의약외품 인허가 대상'},
+      {w:10,x:a=>a.goal==='permit',y:'1순위 과제가 인허가·생산기반'},
+      {w:8,x:a=>inSet(a,'revenue',['1to3','3to5','5to10','10to30','gt30']),y:'매출 기반이 있어 인증 투자 여력이 있습니다'}
+    ]},
+
+  { id:'gmp_cos', name:'화장품 CGMP', cat:'인허가·생산기반', normal:650, pkg:500, refund:'full', phase:4, m:[7,5],
+    task:'화장품 CGMP(우수화장품 제조·품질관리) 대응', out:'CGMP 적합 인정서',
+    why:'화장품은 책임판매업과 CGMP를 함께 갖춰야 제조·수출 라인이 열립니다.',
+    effect:'제조·수출 자격, 대형 유통 입점',
+    docs:['제조시설·설비 목록','품질관리 기준서','책임판매관리자 자격 증빙','시험성적서'],
+    rules:[
+      {w:40,x:a=>a.industry==='cosmetic',y:'화장품 업종 — CGMP 대상'},
+      {w:32,x:a=>has(a.permits,'cosmetic'),y:'화장품 제조·책임판매 인허가 대상'},
+      {w:8,x:a=>inSet(a,'revenue',['1to3','3to5','5to10','10to30','gt30']),y:'매출 기반이 있어 인증 투자 여력이 있습니다'}
+    ]},
+
+  { id:'nara', name:'나라장터·벤처나라 등록', cat:'판로·입찰', normal:400, pkg:300, refund:'na', phase:2, m:[3,3],
+    task:'나라장터·벤처나라 등록 및 입찰 기반 구축', out:'등록증·입찰 참가 자격',
+    why:'공공입찰은 등록만 해 두면 수의계약·제한경쟁으로 매출이 생기는 구조입니다.',
+    effect:'공공기관 납품 채널 확보, 벤처나라 우선구매',
+    docs:['중소기업확인서','직접생산확인(해당 시)','4대보험 가입자명부','국세·지방세 완납증명서','나라장터 이용자 등록'],
+    rules:[
+      {w:22,x:a=>has(a.goals,'market'),y:'추가 목표에 판로·입찰 포함'},
+      {w:18,x:a=>a.goal==='market',y:'1순위 과제가 판로·수출·입찰'},
+      {w:12,x:a=>inSet(a,'industry',['mfg','sw','service','retail']),y:'업종상 공공조달 납품 품목이 있습니다'},
+      {w:10,x:a=>inSet(a,'revenue',['3to5','5to10','10to30','gt30']),y:'납품 실적 요건 충족에 유리'},
+      {w:8,x:a=>a.revenue==='1to3',y:'매출 1~3억 — 소액 수의계약 구간부터 시작 가능'},
+      {w:12,x:a=>inSet(a,'employees',['5to9','10to19','20to49','gt50']),y:'직접생산·인력 요건 확인 필요'},
+      {w:8,x:a=>someOf(a.certs,['venture','startup7']),y:'벤처·창업기업 확인서 — 벤처나라 우선구매 대상'}
+    ]},
+
+  { id:'women', name:'여성기업확인서', cat:'인증·확인', normal:100, pkg:50, refund:'full', phase:1, m:[1,2],
+    req:'여성 대표자',
+    task:'여성기업 확인 신청', out:'여성기업확인서',
+    why:'공공입찰·판로 지원에서 가점과 우선구매로 바로 연결되는 저비용 인증입니다.',
+    effect:'공공입찰 가점, 여성기업 판로·정책자금 우대',
+    docs:['여성기업확인 신청서','법인 주주명부(법인)','사업자등록증'],
+    gate:a=>has(a.traits,'women')?'':'여성 대표자만 신청 가능',
+    rules:[
+      {w:60,x:a=>has(a.traits,'women'),y:'여성 대표자 — 신청 대상'},
+      {w:10,x:a=>has(a.goals,'cert'),y:'추가 목표에 인증·확인서 포함'},
+      {w:8,x:a=>a.goal==='cert',y:'1순위 과제가 인증·신뢰 확보'}
+    ]},
+
+  { id:'startup_cert', name:'창업기업확인서', cat:'인증·확인', normal:100, pkg:50, refund:'full', phase:1, m:[1,2],
+    req:'업력 7년 이내',
+    task:'창업기업 확인 신청', out:'창업기업확인서',
+    why:'업력 7년 이내 기업이 공공입찰·판로·정책자금에서 가점을 받는 가장 빠른 카드입니다.',
+    effect:'공공입찰·판로 가점, 창업기업 우대사업 신청 자격',
+    docs:['창업기업확인 신청서','사업자등록증(사업개시일 확인)','법인등기부등본'],
+    gate:a=>AGE7.indexOf(a.age)>-1?'':'업력 7년 초과 — 신청 대상 아님',
+    rules:[
+      {w:40,x:a=>inSet(a,'age',['lt1','1to3','3to5']),y:'업력 7년 이내 — 신청 요건 충족'},
+      {w:22,x:a=>a.age==='5to7',y:'업력 5~7년 — 요건 충족(만료 전 신청)'},
+      {w:10,x:a=>inSet(a,'goal',['cert','market']),y:'1순위 과제가 인증·판로'},
+      {w:6,x:a=>someOf(a.goals,['policy','grant']),y:'자금·지원사업 목표 — 가점으로 작동'}
+    ]},
+
+  { id:'cosmetic_sales', name:'화장품책임판매업', cat:'인허가·생산기반', normal:100, pkg:100, refund:'full', phase:1, m:[2,2],
+    task:'화장품책임판매업 등록', out:'책임판매업 등록증',
+    why:'OEM·수입 화장품을 팔려면 책임판매업 등록이 필수입니다. 등록 없이 판매하면 처분 대상입니다.',
+    effect:'화장품 판매·수입 합법화, 유통 입점 기반',
+    docs:['화장품책임판매업 신고서','책임판매관리자 자격 증빙','제조·수입 계약 증빙'],
+    rules:[
+      {w:40,x:a=>a.industry==='cosmetic',y:'화장품 업종 — 등록 대상'},
+      {w:30,x:a=>has(a.permits,'cosmetic'),y:'화장품 인허가 대상 업종'},
+      {w:10,x:a=>inSet(a,'production',['import','oem']),y:'수입·위탁 생산 — 책임판매업 등록 필수'}
+    ]}
+];
+
+/* ---------- 간트 축약명 ---------- */
+const SHORT = {
+  corporate:'법인 설립·업종 설계', policy_loan:'정책자금 신청', grant:'지원사업 접수', rnd:'R&D 과제 협약',
+  voucher:'바우처 수행', mou:'대학 MOU 체결', patent_prov:'특허 가출원', patent_reg:'특허 등록',
+  lab:'연구소·전담부서', venture:'벤처기업 확인', mainbiz:'메인비즈', innobiz:'이노비즈',
+  iso:'ISO 인증', factory:'공장등록', haccp:'HACCP 인증', food:'식품제조 인허가',
+  steel:'철강구조물 3급', gmp_med:'의료기기 GMP', gmp_cos:'화장품 CGMP', nara:'나라장터 등록',
+  women:'여성기업확인', startup_cert:'창업기업확인', cosmetic_sales:'화장품책임판매업'
+};
+PRODUCTS.forEach(p => { p.sn = SHORT[p.id] || p.name; });
+
+/* ---------- 22문항 · 100% 선택형 ---------- */
+const PARTS = [
+  {n:1, title:'기업 기본·업력·형태', kicker:'PART 1 · 기업 기본'},
+  {n:2, title:'업종·사업장·생산·인허가', kicker:'PART 2 · 사업 구조'},
+  {n:3, title:'재무·고용·신용 현황', kicker:'PART 3 · 재무·신용'},
+  {n:4, title:'기술·지식재산·인증 이력', kicker:'PART 4 · 기술·IP'},
+  {n:5, title:'목표·예산·타임라인', kicker:'PART 5 · 목표·예산'}
+];
+
+const QUESTIONS = [
+  /* ---- Part 1 ---- */
+  {id:'form', part:1, title:'사업자 형태는 어떻게 되십니까?', hint:'현재 등록 기준',
+   opts:[
+     {v:'sole', l:'개인사업자', s:'간이·일반과세 포함'},
+     {v:'corp', l:'법인사업자', s:'주식회사·유한회사 등'},
+     {v:'prep', l:'법인 설립 예정', s:'개인으로 영업 중이거나 준비 단계'},
+     {v:'both', l:'법인 + 개인 병행', s:'두 사업자를 함께 운영'},
+     {v:'other', l:'비영리·협동조합·기타', s:'법인격이 다른 형태'}
+   ]},
+
+  {id:'age', part:1, title:'사업 개시(법인 설립) 후 업력은?', hint:'인증·지원사업 요건의 기준이 됩니다',
+   opts:[
+     {v:'lt1', l:'1년 미만'},
+     {v:'1to3', l:'1년 ~ 3년 미만'},
+     {v:'3to5', l:'3년 ~ 5년 미만'},
+     {v:'5to7', l:'5년 ~ 7년 미만'},
+     {v:'7to10', l:'7년 ~ 10년 미만'},
+     {v:'gt10', l:'10년 이상'}
+   ]},
+
+  {id:'region', part:1, title:'사업장 소재지 권역은?', hint:'지역 전용 지원사업·지자체 자금 판단',
+   opts:[
+     {v:'seoul', l:'서울'}, {v:'gyeongin', l:'경기·인천'},
+     {v:'busan', l:'부산·울산·경남'}, {v:'daegu', l:'대구·경북'},
+     {v:'gwangju', l:'광주·전라'}, {v:'daejeon', l:'대전·충청·세종'},
+     {v:'gangwon', l:'강원'}, {v:'jeju', l:'제주'}
+   ]},
+
+  {id:'traits', part:1, title:'대표자 우대 특성 (복수 선택)', hint:'가점·전용 사업이 달라집니다', multi:true,
+   opts:[
+     {v:'women', l:'여성 대표자'},
+     {v:'youth39', l:'만 39세 이하'},
+     {v:'youth34', l:'만 34세 이하 (청년창업)'},
+     {v:'early7', l:'창업 7년 이내'},
+     {v:'disabled', l:'장애인 사업자'},
+     {v:'veteran', l:'국가유공자·보훈'},
+     {v:'social', l:'사회적경제기업'},
+     {v:'restart', l:'재창업 (폐업 이력)'},
+     {v:'none', l:'해당 없음', s:'우대 특성 없음'}
+   ]},
+
+  /* ---- Part 2 ---- */
+  {id:'industry', part:2, title:'주업종(매출 기준)은?', hint:'인허가·인증 후보가 여기서 갈립니다',
+   opts:[
+     {v:'mfg', l:'제조업', s:'금속·기계·전자·화학 등'},
+     {v:'sw', l:'정보통신·SW 개발'},
+     {v:'retail', l:'도소매·유통·이커머스'},
+     {v:'food', l:'식품 제조·가공'},
+     {v:'cosmetic', l:'화장품'},
+     {v:'medical', l:'의료기기·의약외품'},
+     {v:'construction', l:'건설·건축자재(철강구조물)'},
+     {v:'service', l:'서비스·컨설팅·교육·디자인'},
+     {v:'agri', l:'농림수산·식품원료'},
+     {v:'other', l:'기타'}
+   ]},
+
+  {id:'site', part:2, title:'사업장 형태는?', hint:'공장등록·ISO 심사 가능성',
+   opts:[
+     {v:'ownFactory', l:'자가 공장', s:'공장등록 완료'},
+     {v:'rentFactory', l:'임차 공장', s:'공장등록 미완료·정비 필요'},
+     {v:'office', l:'사무실'},
+     {v:'store', l:'상가·점포'},
+     {v:'home', l:'주거지 겸용(재택)'},
+     {v:'online', l:'온라인 전용(무점포)'}
+   ]},
+
+  {id:'production', part:2, title:'제조·생산 방식은?', hint:'시설·인허가 요건 판단',
+   opts:[
+     {v:'self', l:'직접 제조', s:'자체 설비·생산라인'},
+     {v:'oem', l:'OEM·ODM 위탁 생산'},
+     {v:'import', l:'수입·유통'},
+     {v:'service', l:'서비스·비제조'},
+     {v:'proto', l:'시제품·소량 생산 단계'}
+   ]},
+
+  {id:'permits', part:2, title:'해당되는 인허가·규제 업종 (복수)', hint:'없으면 ‘해당 없음’만 선택', multi:true,
+   opts:[
+     {v:'food', l:'식품제조·가공업'},
+     {v:'cosmetic', l:'화장품 제조·책임판매'},
+     {v:'medical', l:'의료기기·의약외품'},
+     {v:'haccp', l:'HACCP 적용 대상'},
+     {v:'steel', l:'철강구조물'},
+     {v:'construction', l:'건설업(전문·종합)'},
+     {v:'none', l:'해당 없음'}
+   ]},
+
+  /* ---- Part 3 ---- */
+  {id:'revenue', part:3, title:'최근 연매출 규모는?', hint:'부가세 과세표준 기준',
+   opts:[
+     {v:'none', l:'아직 매출 없음', s:'창업 초기'},
+     {v:'lt1', l:'1억 원 미만'},
+     {v:'1to3', l:'1억 ~ 3억 원'},
+     {v:'3to5', l:'3억 ~ 5억 원'},
+     {v:'5to10', l:'5억 ~ 10억 원'},
+     {v:'10to30', l:'10억 ~ 30억 원'},
+     {v:'gt30', l:'30억 원 이상'}
+   ]},
+
+  {id:'employees', part:3, title:'4대보험 상시근로자 수는?', hint:'연구전담인력·고용가점 판단',
+   opts:[
+     {v:'0', l:'0명', s:'대표 1인 체제'},
+     {v:'1to4', l:'1~4명'},
+     {v:'5to9', l:'5~9명'},
+     {v:'10to19', l:'10~19명'},
+     {v:'20to49', l:'20~49명'},
+     {v:'gt50', l:'50명 이상'}
+   ]},
+
+  {id:'credit', part:3, title:'체납·신용 상태는?', hint:'정책자금·지원사업의 사전 필터',
+   opts:[
+     {v:'clean', l:'체납·연체 없음'},
+     {v:'taxDue', l:'국세·지방세 체납 있음'},
+     {v:'overdue', l:'금융 연체 이력 있음'},
+     {v:'low', l:'신용등급 7등급 이하'},
+     {v:'restruct', l:'회생·파산·워크아웃 이력'},
+     {v:'unknown', l:'잘 모름', s:'조회 필요'}
+   ]},
+
+  {id:'debt', part:3, title:'기존 부채와 금리 수준은?', hint:'대환·이자 절감 여지',
+   opts:[
+     {v:'none', l:'부채 없음'},
+     {v:'lt1_low', l:'1억 미만 · 연 4%대 이하'},
+     {v:'lt1_mid', l:'1억 미만 · 연 5~8%'},
+     {v:'lt1_high', l:'1억 미만 · 연 9% 이상'},
+     {v:'gt1_low', l:'1억 이상 · 연 4%대 이하'},
+     {v:'gt1_mid', l:'1억 이상 · 연 5~8%'},
+     {v:'gt1_high', l:'1억 이상 · 연 9% 이상'}
+   ]},
+
+  /* ---- Part 4 ---- */
+  {id:'tech', part:4, title:'자체 기술개발 수준은?', hint:'벤처·R&D·특허 판단의 핵심',
+   opts:[
+     {v:'mass', l:'자체 개발 제품·기술 보유', s:'양산·출시 완료'},
+     {v:'proto', l:'개발 중', s:'시제품·PoC 단계'},
+     {v:'outsourced', l:'위탁·공동개발 경험'},
+     {v:'planned', l:'개발 계획만 있음'},
+     {v:'none', l:'단순 유통·서비스', s:'기술개발 없음'}
+   ]},
+
+  {id:'ip', part:4, title:'보유 지식재산권 (복수)', hint:'출원·등록 구분이 중요합니다', multi:true,
+   opts:[
+     {v:'patent_reg', l:'등록 특허'},
+     {v:'patent_app', l:'출원 특허', s:'심사 중'},
+     {v:'utility', l:'실용신안'},
+     {v:'design', l:'디자인권'},
+     {v:'trademark', l:'상표권'},
+     {v:'copyright', l:'프로그램 저작권'},
+     {v:'none', l:'없음'}
+   ]},
+
+  {id:'rnd', part:4, title:'R&D 전담인력 요건은?', hint:'연구소·전담부서 설립 요건',
+   opts:[
+     {v:'2plus', l:'2명 이상', s:'학사 + 경력 요건 충족'},
+     {v:'1', l:'1명'},
+     {v:'0', l:'없음', s:'대표 단독'},
+     {v:'hiring', l:'채용·겸직 지정 계획 있음'},
+     {v:'unknown', l:'요건 판단 어려움'}
+   ]},
+
+  {id:'certs', part:4, title:'기보유 인증·확인서 (복수)', hint:'이미 있는 것은 추천에서 제외합니다', multi:true,
+   opts:[
+     {v:'venture', l:'벤처기업 확인'},
+     {v:'innobiz', l:'이노비즈'},
+     {v:'mainbiz', l:'메인비즈'},
+     {v:'iso', l:'ISO 9001·14001·45001'},
+     {v:'lab', l:'기업부설연구소·전담부서'},
+     {v:'women', l:'여성기업확인서'},
+     {v:'startup7', l:'창업기업확인서'},
+     {v:'haccp', l:'HACCP'},
+     {v:'gmp', l:'GMP(의료기기·화장품)'},
+     {v:'none', l:'없음'}
+   ]},
+
+  {id:'grants', part:4, title:'정부지원사업·R&D 수혜 이력은?', hint:'신규 과제 접수 가능성',
+   opts:[
+     {v:'none', l:'없음', s:'첫 도전'},
+     {v:'once', l:'1회 수혜'},
+     {v:'2to3', l:'2~3회 수혜'},
+     {v:'4plus', l:'4회 이상 수혜'},
+     {v:'failOnly', l:'탈락만 경험'},
+     {v:'retry', l:'탈락 후 재도전 준비'}
+   ]},
+
+  /* ---- Part 5 ---- */
+  {id:'goal', part:5, title:'지금 가장 시급한 1순위 과제는?', hint:'상담의 출발점',
+   opts:[
+     {v:'fund', l:'자금 확보', s:'운전·시설자금'},
+     {v:'cert', l:'인증·신뢰 확보', s:'입찰·거래처 요건'},
+     {v:'tech', l:'기술개발·R&D'},
+     {v:'market', l:'판로·수출·입찰'},
+     {v:'expand', l:'사업 확장·신규법인'},
+     {v:'permit', l:'인허가·생산기반'},
+     {v:'cost', l:'절세·비용 절감'}
+   ]},
+
+  {id:'goals', part:5, title:'추가로 함께 잡고 싶은 목표 (복수)', hint:'1순위 외 복수 선택', multi:true,
+   opts:[
+     {v:'policy', l:'정책자금·융자'},
+     {v:'grant', l:'정부지원사업(보조금)'},
+     {v:'rnd', l:'정부 R&D'},
+     {v:'voucher', l:'바우처'},
+     {v:'cert', l:'인증·확인서'},
+     {v:'ip', l:'특허·지재권'},
+     {v:'market', l:'판로·수출·나라장터'},
+     {v:'permit', l:'인허가·공장·HACCP'},
+     {v:'lab', l:'연구소·전담부서'},
+     {v:'corp', l:'법인 설립·전환'},
+     {v:'none', l:'없음', s:'1순위만 진행'}
+   ]},
+
+  {id:'scale', part:5, title:'희망 조달·지원 규모는?', hint:'총 필요액 기준(연간)',
+   opts:[
+     {v:'lt30', l:'3천만 원 미만'},
+     {v:'30to100', l:'3천만 ~ 1억 원'},
+     {v:'100to300', l:'1억 ~ 3억 원'},
+     {v:'300to500', l:'3억 ~ 5억 원'},
+     {v:'gt500', l:'5억 원 이상'},
+     {v:'unknown', l:'미정·모름'}
+   ]},
+
+  {id:'budget', part:5, title:'자문 예산 성향은?', hint:'패키지 구성과 상품 순서 조정',
+   opts:[
+     {v:'lt100', l:'100만 원 이하'},
+     {v:'100to300', l:'100~300만 원'},
+     {v:'300to500', l:'300~500만 원'},
+     {v:'500to1000', l:'500~1,000만 원'},
+     {v:'gt1000', l:'1,000만 원 이상'},
+     {v:'perf', l:'성과 연동 선호', s:'지원금 확정 후 정산'}
+   ]},
+
+  {id:'timeline', part:5, title:'희망 착수 시점은?', hint:'로드맵 시작 시점 결정',
+   opts:[
+     {v:'now', l:'즉시', s:'2주 내 착수'},
+     {v:'1m', l:'1개월 내'},
+     {v:'3m', l:'분기 내', s:'3개월 이내'},
+     {v:'6m', l:'6개월 내'},
+     {v:'nextyear', l:'내년 예산 편성 후'},
+     {v:'undecided', l:'미정'}
+   ]}
+];
+
+/* ---------- 라벨 사전 ---------- */
+const LBL = {
+  form:{sole:'개인사업자',corp:'법인사업자',prep:'법인 설립 예정',both:'법인+개인 병행',other:'비영리·조합'},
+  age:{lt1:'1년 미만','1to3':'1~3년','3to5':'3~5년','5to7':'5~7년','7to10':'7~10년',gt10:'10년 이상'},
+  region:{seoul:'서울',gyeongin:'경기·인천',busan:'부산·울산·경남',daegu:'대구·경북',gwangju:'광주·전라',daejeon:'대전·충청',gangwon:'강원',jeju:'제주'},
+  traits:{women:'여성 대표',youth39:'만 39세 이하',youth34:'만 34세 이하',early7:'창업 7년 이내',disabled:'장애인',veteran:'국가유공자',social:'사회적경제',restart:'재창업',none:'해당 없음'},
+  industry:{mfg:'제조업',sw:'IT·SW',retail:'도소매·유통',food:'식품 제조·가공',cosmetic:'화장품',medical:'의료기기·의약외품',construction:'건설·철강구조물',service:'서비스·컨설팅',agri:'농림수산',other:'기타'},
+  site:{ownFactory:'자가 공장',rentFactory:'임차 공장',office:'사무실',store:'상가·점포',home:'주거 겸용',online:'온라인 전용'},
+  production:{self:'직접 제조',oem:'OEM·ODM',import:'수입·유통',service:'서비스',proto:'시제품·소량'},
+  permits:{food:'식품제조·가공',cosmetic:'화장품',medical:'의료기기·의약외품',haccp:'HACCP',steel:'철강구조물',construction:'건설업',none:'해당 없음'},
+  revenue:{none:'매출 없음',lt1:'1억 미만','1to3':'1~3억','3to5':'3~5억','5to10':'5~10억','10to30':'10~30억',gt30:'30억 이상'},
+  employees:{'0':'1인','1to4':'1~4명','5to9':'5~9명','10to19':'10~19명','20to49':'20~49명',gt50:'50명 이상'},
+  credit:{clean:'체납·연체 없음',taxDue:'세금 체납',overdue:'금융 연체',low:'신용 7등급 이하',restruct:'회생·파산 이력',unknown:'미확인'},
+  debt:{none:'부채 없음',lt1_low:'1억 미만·4%↓',lt1_mid:'1억 미만·5~8%',lt1_high:'1억 미만·9%↑',gt1_low:'1억↑·4%↓',gt1_mid:'1억↑·5~8%',gt1_high:'1억↑·9%↑'},
+  tech:{mass:'자체 기술 보유',proto:'개발 중',outsourced:'위탁·공동개발',planned:'개발 계획',none:'기술개발 없음'},
+  ip:{patent_reg:'등록특허',patent_app:'출원특허',utility:'실용신안',design:'디자인',trademark:'상표',copyright:'저작권',none:'없음'},
+  rnd:{'2plus':'2명 이상','1':'1명','0':'없음',hiring:'채용 계획',unknown:'미확인'},
+  certs:{venture:'벤처기업',innobiz:'이노비즈',mainbiz:'메인비즈',iso:'ISO',lab:'연구소',women:'여성기업',startup7:'창업기업',haccp:'HACCP',gmp:'GMP',none:'없음'},
+  grants:{none:'수혜 없음',once:'1회','2to3':'2~3회','4plus':'4회 이상',failOnly:'탈락만',retry:'재도전 준비'},
+  goal:{fund:'자금 확보',cert:'인증·신뢰',tech:'기술개발·R&D',market:'판로·수출·입찰',expand:'사업 확장·신규법인',permit:'인허가·생산기반',cost:'절세·비용 절감'},
+  goals:{policy:'정책자금',grant:'지원사업',rnd:'R&D',voucher:'바우처',cert:'인증·확인서',ip:'특허·지재권',market:'판로·입찰',permit:'인허가',lab:'연구소',corp:'법인 설립',none:'없음'},
+  scale:{lt30:'3천만 미만','30to100':'3천만~1억','100to300':'1억~3억','300to500':'3억~5억',gt500:'5억 이상',unknown:'미정'},
+  budget:{lt100:'100만 이하','100to300':'100~300만','300to500':'300~500만','500to1000':'500~1,000만',gt1000:'1,000만 이상',perf:'성과 연동'},
+  timeline:{now:'즉시(2주 내)','1m':'1개월 내','3m':'3개월 내','6m':'6개월 내',nextyear:'내년 예산 후',undecided:'미정'}
+};
+
+
+/* ===================== 2. ENGINE ===================== */
+const PHASE_LABEL = {
+  1:{t:'Phase 1 · 즉시 착수', s:'1 ~ 3개월', d:'지금 바로 신청·개설할 수 있는 기반 과제'},
+  2:{t:'Phase 2 · 기반 구축', s:'3 ~ 6개월', d:'인증·IP·판로 자격을 만들어 두는 단계'},
+  3:{t:'Phase 3 · 자금·인증 확장', s:'6 ~ 9개월', d:'지원사업·R&D·인증으로 규모를 키우는 단계'},
+  4:{t:'Phase 4 · 도약·확장', s:'9 ~ 12개월', d:'고도 인증·법인 확장·글로벌 과제'}
+};
+
+function under3(a){ return AGE3.indexOf(a.age) > -1; }
+function threeYearNote(a){
+  if(a.age==='lt1') return '약 2~3년 후';
+  if(a.age==='1to3') return '약 1~2년 후';
+  return '';
+}
+function n(v){ return Number(v||0).toLocaleString('ko-KR'); }
+function fmtMan(v){ return n(v) + '만 원'; }
+
+/* ---------- 적격성 평가 ---------- */
+function evaluate(a){
+  const list = [];
+  PRODUCTS.forEach(p => {
+    let gateNote = '';
+    if(p.gate){
+      const g = p.gate(a);
+      if(g){ gateNote = g; return; }           /* 이미 보유 / 대상 아님 → 제외 */
+    }
+    let score = 0, reasons = [];
+    (p.rules||[]).forEach(r => {
+      if(r.x(a)){ score += r.w; if(r.w > 0 && r.y) reasons.push(r.y); }
+    });
+    let deferred = false;
+    if((p.id === 'mainbiz' || p.id === 'innobiz') && under3(a)){
+      deferred = true;
+      score = Math.max(score, 40);
+      reasons.unshift('업력 3년 도래 시점에 맞춰 신청 — 그전까지 실적·기술 자료를 축적합니다');
+    }
+    if(!reasons.length) reasons.push('입력 조건상 기본 검토 대상');
+    score = Math.max(0, Math.min(100, score));
+    if(deferred || score >= 35){
+      list.push(Object.assign({}, p, {
+        score: score,
+        reasons: reasons.slice(0, 3),
+        deferred: deferred,
+        phase: deferred ? 4 : p.phase,
+        m: deferred ? [10,3] : p.m,
+        gateNote: gateNote
+      }));
+    }
+  });
+  list.sort((x,y) => (x.phase - y.phase) || (y.score - x.score));
+  return list;
+}
+
+function cautionsOf(p, a){
+  const c = [];
+  if(p.deferred) c.push('업력 3년 미만 — 업력 3년 도래(' + threeYearNote(a) + ') 이후 신청 가능, 지금은 사전 준비 단계');
+  if(p.id === 'venture' && under3(a)) c.push('업력 3년 미만 특례 심사 — 기술성 평가 포함 45~60일 소요');
+  if(p.id === 'lab' && (a.rnd === '0')) c.push('연구전담인력 없음 — 채용 또는 겸직 지정 후 신청');
+  if(p.id === 'lab' && under3(a) && (a.employees === '0' || a.employees === '1to4')) c.push('창업 3년 미만 소기업 특례 적용 여부 확인 필요');
+  if(a.budget === 'lt100' && p.pkg > 100) c.push('예산 성향(100만 이하) 초과 — 단계 분할 또는 후순위 배치');
+  if(a.budget === 'perf' && p.refund !== 'full') c.push('성과 연동 선호 — 결과 무관 환불 불가 조건을 계약 전 명확히 고지');
+  if(a.timeline === 'nextyear') c.push('내년 예산 편성 후 착수 — 올해는 사전 진단·서류 준비만');
+  return c.filter(Boolean);
+}
+
+/* ---------- 핵심 경고·체크포인트 ---------- */
+function warningsOf(a, recs){
+  const w = [];
+  const add = (lv, t, d, act) => w.push({lv:lv, t:t, d:d, a:act||''});
+
+  if(a.credit === 'taxDue'){
+    add('crit','국세·지방세 체납 — 자금·지원사업 신청 전 정리 필수',
+      '체납 사실이 확인되면 정책자금·정부지원사업·R&D는 접수 단계에서 제한되거나 심사에서 탈락합니다. 체납액과 납부 계획을 먼저 확정해야 이후 모든 과제가 열립니다.',
+      '→ 징수유예·분납 신청 후 완납증명서 확보, 그 전에는 인증·특허 등 체납과 무관한 과제로 선회');
+  }
+  if(a.credit === 'overdue'){
+    add('crit','금융 연체 이력 — 보증기관 심사 감점',
+      '연체 중이거나 최근 연체 이력이 있으면 신보·기보 보증이 제한되고, 정책자금 심사에서 감점됩니다. 연체 해소 후 통상 6개월~1년의 관찰 기간이 필요합니다.',
+      '→ 연체 해소 일정 확인, 그동안은 인증·IP·판로 과제로 실적을 쌓는 순서');
+  }
+  if(a.credit === 'low'){
+    add('warn','신용 7등급 이하 — 담보·보증 위주 접근',
+      '신용도만으로는 은행권 심사가 어렵습니다. 기술보증(특허·연구소·벤처확인)이나 매출채권 기반으로 담보력을 대체해야 합니다.',
+      '→ 벤처기업 확인 + 연구소 설립으로 기술보증 한도 확보 → 정책자금 재도전');
+  }
+  if(a.credit === 'restruct'){
+    add('warn','회생·파산·워크아웃 이력',
+      '정책자금과 보증은 제한될 수 있습니다. 다만 인증·특허·판로 과제는 대부분 무관하게 진행할 수 있습니다.',
+      '→ 지원 가능한 과제만 추려 계약 범위를 좁히고, 환불 조건을 서면으로 확인');
+  }
+  if(a.credit === 'unknown'){
+    add('info','신용 상태 미확인 — 계약 전 조회 필요',
+      '체납·연체 여부는 정책자금·지원사업의 사전 필터입니다. 상담 자리에서 홈택스 완납증명과 금융거래확인서로 확인하세요.',
+      '→ 국세·지방세 납세증명서, 금융거래확인서 징구');
+  }
+  if(a.revenue === 'none' && (a.goals || []).some(g => ['policy'].indexOf(g) > -1 || g === 'policy')){
+    add('warn','매출 없는 초기 기업 + 정책자금 목표',
+      '정책자금은 상환능력 심사가 핵심이라 매출이 없으면 승인이 어렵습니다. 반면 지원사업·바우처·인증은 사업계획 기반이라 오히려 유리합니다.',
+      '→ 정책자금은 후순위로 두고 지원사업·바우처·창업기업확인서를 먼저');
+  }
+  if(a.debt === 'gt1_high' || a.debt === 'lt1_high'){
+    add('warn','연 9% 이상 고금리 부채 — 대환 우선',
+      '고금리 부채는 이자만으로 현금흐름을 압박합니다. 정책자금 대환은 4%대까지 낮출 수 있어, 다른 과제보다 우선순위가 높습니다.',
+      '→ 부채 잔액·만기·상환방식 확인 후 대환 가능 금액 산정(연 이자 절감액을 숫자로 제시)');
+  }
+  if(under3(a) && (a.goals||[]).some(g => g === 'cert' || g === 'grant')){
+    add('warn','업력 3년 미만 — 인증 요건·심사 기간 주의',
+      '이노비즈·메인비즈는 업력 3년 이상이 요건이라 지금은 신청할 수 없습니다. 벤처기업 확인은 3년 미만도 가능하지만 특례 심사로 45~60일이 걸립니다.',
+      '→ 지금은 벤처확인·창업기업확인서·연구소로 기반을 만들고, 3년 도래 시 이노/메인비즈로 연결');
+  }
+  if(a.employees === '0' && (a.goals||[]).some(g => g === 'lab' || g === 'rnd')){
+    add('warn','1인 기업 — 연구소·R&D 인력 요건 미충족',
+      '기업부설연구소는 연구전담인력(학사 이상 + 경력) 최소 1~2명이 필요합니다. 1인 체제에서는 전담부서 겸직 지정이나 창업 3년 미만 특례를 따져야 합니다.',
+      '→ 연구전담인력 요건표로 현재 인력 판정, 필요하면 채용·겸직 지정을 로드맵 1~2개월에 배치');
+  }
+  if((a.ip||[]).indexOf('none') > -1 && (a.tech === 'mass' || a.tech === 'proto')){
+    add('info','기술은 있는데 지재권 공백',
+      '기술 실체가 확인되는데 특허가 없으면, 기술성 평가에서 근거 자료가 비어 보입니다. 가출원만 해도 출원번호가 생겨 평가·지원사업에서 방어가 됩니다.',
+      '→ 가출원(150만)으로 출원번호 확보 → 1년 내 정규출원');
+  }
+  if((a.grants === '4plus')){
+    add('warn','지원사업 4회 이상 수혜 — 중복성 심사',
+      '동일 과제로 반복 수혜한 이력이 있으면 중복성 지적을 받습니다. 과제명·개발 범위를 명확히 분리해야 합니다.',
+      '→ 기존 협약 과제 목록과 차별화 포인트를 표로 정리해 제출');
+  }
+  if(a.form === 'sole' && (a.revenue === '3to5' || a.revenue === '5to10' || a.revenue === '10to30' || a.revenue === 'gt30')){
+    add('info','개인사업자 + 매출 3억 이상 — 법인 전환 검토 구간',
+      '이 구간에서는 종합소득세 누진과 대표 개인 신용노출이 부담으로 작용합니다. 법인 전환 시 법인세·4대보험·입찰자격이 함께 바뀝니다.',
+      '→ 올해 결산 전 법인 전환 시뮬레이션(세부담·4대보험·기존 계약 이전)');
+  }
+  if(a.form === 'prep'){
+    add('info','법인 설립 예정 — 설립 순서가 결과를 좌우',
+      '법인은 설립 시 업종코드·자본금·본점이 고정됩니다. 나중에 바꾸려면 변경등기가 필요하고, 지원사업 신청 자격에도 영향을 줍니다.',
+      '→ 업종코드(제조·SW 등)와 자본금을 지원사업 요건에 맞춰 설계 후 설립');
+  }
+  if(a.industry === 'food' && (a.permits||[]).indexOf('food') < 0){
+    add('crit','식품 제조·가공 — 인허가 미확인',
+      '식품을 제조·가공해 유통하려면 식품제조·가공업 신고가 선행되어야 합니다. 미신고 유통은 행정처분·회수 대상입니다.',
+      '→ 시설기준 사전검토 후 신고, 이후 HACCP·바우처로 확장');
+  }
+  if(a.timeline === 'now' && (a.credit === 'taxDue' || a.credit === 'overdue')){
+    add('warn','즉시 착수 희망 + 신용 이슈 — 순서 충돌',
+      '2주 내 착수를 원하시지만 체납·연체가 있으면 자금 과제는 지연됩니다. 인증·특허·판로 과제로 즉시 시작하고 자금은 정리 후 붙이는 편이 안전합니다.',
+      '→ 1개월: 인증·IP 착수 / 2~3개월: 신용 정비 / 4개월~: 자금 과제');
+  }
+  if(a.budget === 'lt100' && recs.filter(r => r.pkg > 100).length >= 3){
+    add('warn','예산 100만 이하 — 상품 수를 줄여야 함',
+      '추천 상품을 모두 진행하면 예산을 크게 넘습니다. 50~100만 원대 확인서(여성기업·창업기업)와 가출원부터 시작해 성과를 만든 뒤 확장하는 편이 승낙률이 높습니다.',
+      '→ 1단계 100만 이하 2건 → 성과 확인 후 2단계 확장');
+  }
+
+  add('info','환불 조건은 상품군이 다릅니다',
+    '인증·확인·등록 항목은 의뢰인이 협조하고 중단하지 않았는데 최종 미취득이면 계약금액 100% 환불(결과 확인일부터 14일 이내)입니다. 반면 정부지원사업·정부 R&D·정부바우처·정책자금은 결과와 무관하게 환불 불가입니다.',
+    '→ 계약 전 업무 범위·산출물·환불 조항을 문서로 확인');
+  add('info','선정·통과를 보장하지 않습니다',
+    '지원사업 선정, 인증 취득, 자금 승인은 심사기관의 판단입니다. 상담에서는 “무조건 된다”가 아니라 “적격 요건과 준비 범위”로 설명해야 합니다.',
+    '→ 기대치를 ‘준비 완성도’로 설정, 탈락 시 재도전 전략까지 함께 설계');
+
+  const order = {crit:0, warn:1, info:2};
+  w.sort((x,y) => order[x.lv] - order[y.lv]);
+  return w;
+}
+
+/* ---------- 준비서류 ---------- */
+function docsOf(a, recs){
+  const base = [
+    {n:'사업자등록증 사본', w:'모든 과제의 기본. 업종코드가 신청 자격을 좌우합니다'},
+    {n:'대표자 신분증·인감증명서', w:'계약·신청 공통'},
+    {n:'법인등기부등본(법인)', w:'법인은 최근 3개월 내 발급본', cond:()=>a.form==='corp'||a.form==='both'},
+    {n:'부가세 과세표준증명원(최근 2개년)', w:'매출 규모·성장률 증빙', cond:()=>a.revenue!=='none'},
+    {n:'3개년 재무제표(재무상태표·손익계산서)', w:'재무 건전성·상환능력 심사', cond:()=>a.revenue!=='none'},
+    {n:'국세·지방세 납세증명서', w:'체납 여부 확인 — 지원사업 필수', cond:()=>true},
+    {n:'4대보험 가입자명부', w:'고용 실적·연구인력 확인', cond:()=>a.employees!=='0'},
+    {n:'사업장 임대차계약서·건축물대장', w:'사업장 실체 확인', cond:()=>a.site!=='home'},
+    {n:'주주명부·출자 현황(법인)', w:'지배구조·여성기업 요건 확인', cond:()=>a.form==='corp'||a.form==='both'}
+  ];
+  const extra = [
+    {n:'연구전담인력 이력서·학위증명서', w:'연구소·R&D 인력 요건 증빙', cond:()=>a.rnd==='2plus'||a.rnd==='1'||a.rnd==='hiring'},
+    {n:'연구시설·장비 목록 및 배치도', w:'연구소 인정 심사', cond:()=>someOf(a.goals,['lab'])||a.rnd==='2plus'||a.rnd==='1'},
+    {n:'특허·실용신안 등록원부·출원서', w:'기술성 평가 근거', cond:()=>someOf(a.ip,['patent_reg','patent_app','utility'])},
+    {n:'기술설명서·연구노트', w:'기술성 평가·R&D 과제 기획', cond:()=>a.tech==='mass'||a.tech==='proto'||a.tech==='outsourced'},
+    {n:'사업계획서(사업화·기술개발)', w:'지원사업·R&D·정책자금 공통', cond:()=>true},
+    {n:'자부담 확보 증빙(통장·투자확약)', w:'지원사업·R&D 자부담 요건', cond:()=>someOf(a.goals,['grant','rnd','voucher'])},
+    {n:'금융거래확인서(부채·연체 현황)', w:'정책자금·대환 심사', cond:()=>a.debt!=='none'||a.credit!=='clean'},
+    {n:'자금사용계획서', w:'정책자금 용도 심사', cond:()=>someOf(a.goals,['policy'])||a.goal==='fund'},
+    {n:'고용·매출 실적 증빙(원천징수이행상황신고서)', w:'가점 산정', cond:()=>a.employees!=='0'},
+    {n:'품질매뉴얼·절차서·공정도', w:'ISO·HACCP·GMP 심사', cond:()=>has(a.goals,'permit')||a.industry==='mfg'||a.industry==='food'},
+    {n:'공장건축물대장·공장배치도·설비목록', w:'공장등록·철강구조물·HACCP 전제', cond:()=>a.site==='rentFactory'||a.site==='ownFactory'||a.industry==='mfg'},
+    {n:'식품제조가공업 신고증·위생교육 이수증', w:'HACCP·식품 인허가', cond:()=>a.industry==='food'||has(a.permits,'food')||has(a.permits,'haccp')},
+    {n:'자가품질검사 성적서·수질검사서', w:'HACCP 선행요건', cond:()=>has(a.permits,'haccp')||a.industry==='food'},
+    {n:'화장품책임판매업 신고증·책임판매관리자 자격', w:'화장품 판매·CGMP', cond:()=>a.industry==='cosmetic'||has(a.permits,'cosmetic')},
+    {n:'의료기기 제조·품질관리 기준서·시험성적서', w:'GMP 적합성 인정', cond:()=>a.industry==='medical'||has(a.permits,'medical')},
+    {n:'중소기업확인서·직접생산확인(해당 시)', w:'나라장터·벤처나라 등록', cond:()=>someOf(a.goals,['market'])||a.goal==='market'},
+    {n:'벤처기업확인 신청서·투자·연구개발 실적', w:'벤처확인 심사', cond:()=>someOf(a.certs,['venture'])||someOf(a.goals,['cert'])},
+    {n:'경영혁신·기술혁신 실적 증빙', w:'메인비즈·이노비즈 평가', cond:()=>someOf(a.goals,['cert'])},
+    {n:'수출 실적·해외인증·바이어 문의 자료', w:'수출바우처·판로 과제', cond:()=>a.goal==='market'||someOf(a.goals,['voucher','market'])},
+    {n:'여성기업확인 신청서', w:'여성 대표자 확인', cond:()=>has(a.traits,'women')},
+    {n:'창업기업확인 신청서·사업개시일 증빙', w:'업력 7년 이내 확인', cond:()=>AGE7.indexOf(a.age)>-1}
+  ];
+  const seen = {}, out = [];
+  base.concat(extra).forEach(d => {
+    if(d.cond && !d.cond()) return;
+    if(seen[d.n]) return;
+    seen[d.n] = 1;
+    out.push({n:d.n, w:d.w, g:(base.indexOf(d) > -1 ? 'base' : 'extra')});
+  });
+  return out;
+}
+
+/* ---------- 로드맵 ---------- */
+function roadmapOf(a, recs){
+  const rows = [];
+  rows.push({t:'기업 진단·자료 표준화', sn:'진단·자료 표준화', s:'진단 결과 정리 · 서류 패키지 구성', m:[1,2], p:0});
+  if(a.credit === 'taxDue' || a.credit === 'overdue'){
+    rows.push({t:'체납·연체 정리 / 신용 정비', sn:'체납·신용 정비', s:'납세증명·금융거래확인서 확보', m:[1,3], p:0});
+  }
+  if(a.debt === 'gt1_high' || a.debt === 'lt1_high'){
+    rows.push({t:'고금리 부채 대환 상담', sn:'고금리 대환', s:'잔액·만기 확인 → 4%대 대환 시산', m:[1,3], p:0});
+  }
+  recs.forEach(r => rows.push({t:r.task, sn:r.sn, s:r.out, m:r.m, p:r.phase, id:r.id, d:r.docs}));
+  rows.push({t:'성과 점검·차년도 과제 설계', sn:'성과 점검', s:'취득·선정 결과 정산, 2년차 로드맵 갱신', m:[11,2], p:0});
+  rows.sort((a,b) => (a.m[0] - b.m[0]) || (a.p - b.p) || (b.m[1] - a.m[1]));
+  return rows;
+}
+
+/* ---------- 우선순위 전략 문장 ---------- */
+function strategyOf(a, recs){
+  const G = a.goal;
+  const map = {
+    fund:'자금 확보가 1순위이므로 <b>체납·연체 정리 → 저비용 인증으로 신용 기반 보강 → 정책자금·지원사업</b> 순으로 배치했습니다. 정책자금 자문은 승인 여부와 무관한 정액(환불 불가)이라는 점을 계약 전에 반드시 설명하세요.',
+    cert:'인증·신뢰 확보가 1순위이므로 <b>업력·기술 요건을 먼저 확인</b>하고, 지금 신청 가능한 확인서(창업·여성기업·벤처)부터 취득한 뒤 이노비즈·메인비즈·ISO로 확장하는 순서가 효율적입니다.',
+    tech:'기술개발이 1순위이므로 <b>연구소·특허로 기술 실체를 만든 뒤 R&D 과제</b>로 연결하는 구조가 가장 승인 확률이 높습니다. 연구전담인력 요건을 먼저 판정하세요.',
+    market:'판로·수출이 1순위이므로 <b>나라장터·벤처나라 등록과 바우처를 앞세우고</b>, 인증은 입찰 요건이 걸린 것만 선택적으로 붙이는 편이 비용 대비 효과가 큽니다.',
+    expand:'사업 확장이 1순위이므로 <b>법인 설립·업종 설계를 먼저</b> 하고, 법인 설립 후 인증·지원사업을 신청해야 이력이 법인 명의로 쌓입니다.',
+    permit:'인허가·생산기반이 1순위이므로 <b>식품·화장품·공장 등 인허가를 최우선</b>으로 처리하고, 그 위에 HACCP·ISO·GMP 같은 인증을 얹는 순서입니다.',
+    cost:'절세·비용 절감이 1순위이므로 <b>연구소·전담부서(연구·인력개발비 세액공제)</b>와 벤처기업확인(법인세 감면)을 먼저 검토합니다. 지원사업은 후순위로 두어도 됩니다.'
+  };
+  let s = map[G] || map.fund;
+  if(a.budget === 'lt100') s += ' 또한 예산 성향이 100만 원 이하이므로, 100만 원 미만 상품 1~2건으로 먼저 성과를 만드는 구성을 권합니다.';
+  if(a.budget === 'perf') s += ' 성과 연동을 선호하시므로 환불형(미취득 시 100% 환불) 인증 상품을 앞에 두고, 비환불 상품은 범위를 좁혀 제안하세요.';
+  if(a.timeline === 'nextyear') s += ' 착수 시점이 내년 예산 편성 후이므로, 올해는 진단·서류 준비와 가출원·확인서 등 저비용 항목만 처리하는 것이 좋습니다.';
+  return s;
+}
+
+
+/* ===================== 3. STATE & STORAGE ===================== */
+const K = {
+  answers:'jdv1:answers',
+  cursor:'jdv1:cursor',
+  client:'jdv1:client',
+  checked:'jdv1:checked',
+  hist:'jdv1:history',
+  screen:'jdv1:screen'
+};
+let A = {};
+let cursor = 0;
+let priceMode = 'pkg';
+let RECS = [], WARNS = [], DOCS = [], ROWS = [];
+let checkedMap = {};
+
+function lsGet(k, dflt){
+  try{ const raw = localStorage.getItem(k); return raw === null ? dflt : JSON.parse(raw); }
+  catch(e){ return dflt; }
+}
+function lsSet(k, v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; }
+}
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function saveAnswers(){ lsSet(K.answers, A); lsSet(K.cursor, cursor); }
+
+/* 저장된 응답이 손상됐거나 구버전이어도 계산이 깨지지 않게 정규화 */
+function normalizeAnswers(src){
+  const out = {};
+  QUESTIONS.forEach(q => {
+    let v = src ? src[q.id] : undefined;
+    if(q.multi){
+      if(typeof v === 'string') v = v ? [v] : [];
+      if(!Array.isArray(v)) v = [];
+      v = v.filter(x => typeof x === 'string');
+      if(v.length) out[q.id] = v;
+    }else{
+      if(Array.isArray(v)) v = v[0];
+      if(typeof v === 'string' && v) out[q.id] = v;
+    }
+  });
+  return out;
+}
+function answeredCount(){
+  return QUESTIONS.filter(q => q.multi ? (Array.isArray(A[q.id]) && A[q.id].length > 0) : !!A[q.id]).length;
+}
+function partDone(part){
+  return QUESTIONS.filter(q => q.part === part).every(q => q.multi ? (Array.isArray(A[q.id]) && A[q.id].length>0) : !!A[q.id]);
+}
+
+/* ===================== 4. HELPERS ===================== */
+const $ = id => document.getElementById(id);
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showScreen(name){
+  ['intro','quiz','result'].forEach(s => $('screen-'+s).classList.toggle('hidden', s !== name));
+  $('tbProgress').classList.toggle('hidden', name !== 'quiz');
+  window.scrollTo({top:0, behavior:'instant'});
+  lsSet(K.screen, name);
+}
+
+/* ===================== 5. QUIZ ===================== */
+function renderPartNav(){
+  const nav = $('partNav');
+  nav.innerHTML = PARTS.map((p, i) => {
+    const done = partDone(p.n);
+    return '<button class="part-chip' + (i===cursor?' on':'') + (done?' done':'') + '" data-part="'+i+'">' +
+      '<b>0'+p.n+'</b>' + esc(p.title.split('·')[0]) + (done?' ✓':'') + '</button>';
+  }).join('');
+}
+function renderQuestions(){
+  const part = PARTS[cursor];
+  $('partKicker').textContent = part.kicker;
+  $('partTitle').textContent = part.title;
+  const qs = QUESTIONS.filter(q => q.part === part.n);
+  $('qGrid').innerHTML = qs.map(q => {
+    const idx = QUESTIONS.indexOf(q) + 1;
+    const val = A[q.id];
+    const opts = q.opts.map(o => {
+      const on = q.multi ? (Array.isArray(val) && val.indexOf(o.v) > -1) : val === o.v;
+      return '<button class="opt' + (q.multi?' multi':'') + (on?' on':'') + '" data-q="'+q.id+'" data-v="'+o.v+'">' +
+        '<span class="tick">' + (on?'✓':'') + '</span>' +
+        '<span><span class="olabel">' + esc(o.l) + '</span>' +
+        (o.s ? '<span class="osub">' + esc(o.s) + '</span>' : '') + '</span></button>';
+    }).join('');
+    const wide = q.opts.length >= 7 && q.opts.length <= 8;
+    return '<div class="q-card" id="qc-'+q.id+'">' +
+      '<div class="q-head"><span class="q-no">Q'+String(idx).padStart(2,'0')+'</span><span class="q-title">'+esc(q.title)+'</span></div>' +
+      '<div class="q-hint">' + (q.multi ? '복수 선택 · ' : '') + esc(q.hint||'') + '</div>' +
+      '<div class="opts' + (wide?' cols2':'') + '">' + opts + '</div></div>';
+  }).join('');
+
+  const total = answeredCount();
+  const pct = Math.round(total / QUESTIONS.length * 100);
+  $('quizCount').textContent = total + ' / ' + QUESTIONS.length + ' 응답';
+  $('pbarFill').style.width = pct + '%';
+  $('tbBar').style.width = pct + '%';
+  $('tbPct').textContent = pct + '%';
+  $('btnPrev').disabled = cursor === 0;
+  $('btnNext').textContent = cursor === PARTS.length - 1 ? '진단 완료 →' : '다음 →';
+  const left = QUESTIONS.length - total;
+  $('footNote').innerHTML = left > 0
+    ? '<span>남은 문항 <b style="color:var(--gold)">' + left + '</b>개 · 입력값은 이 기기에 자동 저장됩니다</span>'
+    : '<span style="color:var(--ok);font-weight:700">22문항 완료 — 결과를 생성할 수 있습니다</span>';
+  renderPartNav();
+}
+
+function onPick(qid, v){
+  const q = QUESTIONS.find(x => x.id === qid);
+  if(!q) return;
+  if(q.multi){
+    let arr = Array.isArray(A[qid]) ? A[qid].slice() : [];
+    if(v === 'none'){
+      arr = arr.indexOf('none') > -1 ? [] : ['none'];
+    }else{
+      arr = arr.indexOf('none') > -1 ? [] : arr;
+      const i = arr.indexOf(v);
+      if(i > -1) arr.splice(i,1); else arr.push(v);
+    }
+    A[qid] = arr;
+  }else{
+    A[qid] = (A[qid] === v) ? '' : v;
+  }
+  saveAnswers();
+  renderQuestions();
+}
+$('qGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.opt');
+  if(!btn) return;
+  onPick(btn.dataset.q, btn.dataset.v);
+});
+$('partNav').addEventListener('click', e => {
+  const chip = e.target.closest('.part-chip');
+  if(!chip) return;
+  cursor = Number(chip.dataset.part);
+  saveAnswers();
+  renderQuestions();
+  $('qGrid').scrollIntoView({behavior:'smooth', block:'start'});
+});
+$('btnPrev').addEventListener('click', () => {
+  if(cursor > 0){ cursor--; saveAnswers(); renderQuestions(); window.scrollTo({top:0,behavior:'smooth'}); }
+});
+$('btnNext').addEventListener('click', () => {
+  if(cursor < PARTS.length - 1){
+    cursor++; saveAnswers(); renderQuestions(); window.scrollTo({top:0,behavior:'smooth'});
+  }else{
+    finishDiagnosis();
+  }
+});
+$('btnSaveDraft').addEventListener('click', () => {
+  saveAnswers();
+  toast(answeredCount() > 0 ? '임시저장했습니다 (' + answeredCount() + '/22)' : '아직 입력한 내용이 없습니다');
+});
+
+function firstUnanswered(){
+  for(let i = 0; i < QUESTIONS.length; i++){
+    const q = QUESTIONS[i];
+    const ok = q.multi ? (Array.isArray(A[q.id]) && A[q.id].length>0) : !!A[q.id];
+    if(!ok) return q;
+  }
+  return null;
+}
+function finishDiagnosis(){
+  const q = firstUnanswered();
+  if(q){
+    cursor = q.part - 1;
+    saveAnswers();
+    renderQuestions();
+    setTimeout(() => {
+      const el = $('qc-' + q.id);
+      if(el){
+        el.scrollIntoView({behavior:'smooth', block:'center'});
+        el.classList.add('needs');
+        setTimeout(() => el.classList.remove('needs'), 2600);
+      }
+    }, 120);
+    toast('아직 응답하지 않은 문항이 있습니다');
+    return;
+  }
+  saveAnswers();
+  buildResult();
+  showScreen('result');
+  $('resTitle').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ===================== 6. RESULT BUILD ===================== */
+function buildResult(){
+  A = normalizeAnswers(A);
+  RECS = evaluate(A);
+  WARNS = warningsOf(A, RECS);
+  DOCS = docsOf(A, RECS);
+  ROWS = roadmapOf(A, RECS);
+
+  /* 기본 체크: Phase 1·2 + Phase 3 상위 1건 */
+  const saved = lsGet(K.checked, null);
+  checkedMap = {};
+  if(saved && saved.sig === signature()){
+    RECS.forEach(r => { if(saved.map[r.id]) checkedMap[r.id] = true; });
+  }else{
+    let p3 = 0;
+    RECS.forEach(r => {
+      if(r.phase <= 2) checkedMap[r.id] = true;
+      else if(r.phase === 3 && p3 < 1){ checkedMap[r.id] = true; p3++; }
+    });
+    if(RECS.length && !Object.keys(checkedMap).length) checkedMap[RECS[0].id] = true;
+  }
+  lsSet(K.checked, {sig:signature(), map:checkedMap});
+  renderResult();
+}
+function signature(){
+  return QUESTIONS.map(q => q.id + ':' + (Array.isArray(A[q.id]) ? A[q.id].join(',') : (A[q.id]||''))).join('|');
+}
+function recById(id){ return RECS.find(r => r.id === id); }
+
+function profileChips(){
+  const chips = [
+    ['형태', LBL.form[A.form]],
+    ['업력', LBL.age[A.age]],
+    ['권역', LBL.region[A.region]],
+    ['업종', LBL.industry[A.industry]],
+    ['매출', LBL.revenue[A.revenue]],
+    ['인원', LBL.employees[A.employees]],
+    ['신용', LBL.credit[A.credit]],
+    ['기술', LBL.tech[A.tech]],
+    ['목표', LBL.goal[A.goal]]
+  ];
+  return chips.filter(c => c[1]).map(c => '<span class="pchip"><b>'+c[0]+'</b>'+esc(c[1])+'</span>').join('');
+}
+
+function kvList(){
+  return QUESTIONS.map((q, i) => {
+    const v = A[q.id];
+    let txt = '';
+    if(Array.isArray(v)) txt = v.map(x => (LBL[q.id] && LBL[q.id][x]) || x).join(' · ');
+    else txt = (LBL[q.id] && LBL[q.id][v]) || '';
+    if(!txt) txt = '—';
+    return '<div class="kv"><span class="kk">'+String(i+1).padStart(2,'0')+' '+esc(q.title.replace(/\s*\(복수[^)]*\)/,''))+
+      '</span><span class="vv">'+esc(txt)+'</span></div>';
+  }).join('');
+}
+
+function eligibleSummary(){
+  const p1 = RECS.filter(r => r.phase === 1 && !r.deferred).length;
+  const p2 = RECS.filter(r => r.phase === 2).length;
+  const deferred = RECS.filter(r => r.deferred).length;
+  const total = RECS.length;
+  const refund = RECS.filter(r => r.refund === 'full').length;
+  const quote = sumChecked();
+  let s = '<p>입력하신 조건으로 <b>추천 상품 '+total+'건</b>이 도출되었습니다. 이 중 <b>즉시 추진 '+p1+'건</b>, <b>기반 구축 '+p2+'건</b>' +
+    (deferred ? ', <b>조건 충족 후 '+deferred+'건</b>' : '') + '입니다.</p>';
+  s += '<p style="margin-top:8px">' + strategyOf(A, RECS) + '</p>';
+  s += '<p style="margin-top:8px;font-size:12px;color:var(--muted)">현재 선택 기준 견적은 <b style="color:var(--ink)">' +
+    fmtMan(quote) + ' (VAT 별도)</b>입니다. 미취득 시 100% 환불 대상 상품은 '+refund+'건이며, 지원사업·R&D·바우처·정책자금은 결과와 무관하게 환불되지 않습니다.</p>';
+  return s;
+}
+
+function renderResult(){
+  const now = new Date();
+  const dateStr = now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();
+  $('resTitle').innerHTML = '기업 진단 · 12개월 수행계획' +
+    '<small id="resMeta">' + dateStr + ' 기준 · 정도파트너스 서울동부본부</small>';
+  $('clientName').value = lsGet(K.client, '') || '';
+  $('printClient').textContent = ($('clientName').value || '').trim() || '고객사';
+  $('printDate').textContent = dateStr + ' 진단 · ' + RECS.length + '개 상품 도출';
+
+  const quote = sumChecked();
+  const p1 = RECS.filter(r => r.phase === 1 && !r.deferred).length;
+  const refund = RECS.filter(r => r.refund === 'full').length;
+  $('statRow').innerHTML =
+    stat('추천 상품', RECS.length, '건') +
+    stat('즉시 추진', p1, '건') +
+    stat('선택 견적', n(quote), '만 원', true) +
+    stat('환불형 상품', refund, '건');
+
+  $('profileChips').innerHTML = profileChips();
+  $('profileKv').innerHTML = kvList();
+  $('eligibleBody').innerHTML = eligibleSummary();
+  $('warnList').innerHTML = WARNS.map(w =>
+    '<div class="warn-item ' + w.lv + '"><div class="wi">' + (w.lv==='crit'?'!':(w.lv==='warn'?'!':'i')) + '</div>' +
+    '<div><div class="wt">' + esc(w.t) + '</div><div class="wd">' + esc(w.d) + '</div>' +
+    (w.a ? '<div class="wa">' + esc(w.a) + '</div>' : '') + '</div></div>'
+  ).join('');
+
+  renderPhases();
+  renderQuote();
+  renderGantt();
+  renderSteps();
+  renderDocs();
+  renderDisclaimer();
+}
+function stat(k, v, u, gold){
+  return '<div class="stat' + (gold?' gold':'') + '"><div class="k">'+k+'</div><div class="v">'+v+'<small>'+u+'</small></div></div>';
+}
+
+function renderPhases(){
+  let html = '';
+  [1,2,3,4].forEach(ph => {
+    const items = RECS.filter(r => r.phase === ph);
+    if(!items.length) return;
+    html += '<div class="phase"><div class="phase-head"><span class="phase-badge">P'+ph+'</span>' +
+      '<h3>' + PHASE_LABEL[ph].t.replace('Phase '+ph+' · ','') + '</h3>' +
+      '<span class="ph-sub">' + PHASE_LABEL[ph].s + ' · ' + items.length + '건</span></div>' +
+      '<div class="foot-note" style="margin:0 2px 7px;font-size:11px;color:var(--muted)">' + PHASE_LABEL[ph].d + '</div>' +
+      '<div class="rec-grid">' + items.map(recCard).join('') + '</div></div>';
+  });
+  $('phaseWrap').innerHTML = html || '<div class="empty">조건에 맞는 추천 상품이 없습니다. 문항을 다시 확인해 주세요.</div>';
+}
+
+function recCard(r){
+  const on = !!checkedMap[r.id];
+  const price = priceMode === 'normal' ? r.normal : r.pkg;
+  const tags = [];
+  if(r.refund === 'full') tags.push('<span class="tag refund">미취득 시 100% 환불</span>');
+  if(r.refund === 'none') tags.push('<span class="tag norefund">결과 무관 환불 불가</span>');
+  if(r.refund === 'na') tags.push('<span class="tag neutral">환불 조항 미해당</span>');
+  if(r.perf) tags.push('<span class="tag perf">확정 지원금 5% 성과보수</span>');
+  if(r.deferred) tags.push('<span class="tag gate">업력 3년 도래 후 신청</span>');
+  if(r.note) tags.push('<span class="tag neutral">' + esc(r.note) + '</span>');
+
+  let priceHtml;
+  if(r.normal === r.pkg){
+    priceHtml = '<div class="p">' + n(r.pkg) + '만</div><div class="u">VAT 별도</div>';
+  }else if(priceMode === 'normal'){
+    priceHtml = '<div class="p"><s>' + n(r.pkg) + '만</s>' + n(r.normal) + '만</div><div class="u">VAT 별도 · 패키지가 '+n(r.pkg)+'만</div>';
+  }else{
+    priceHtml = '<div class="p"><s>' + n(r.normal) + '만</s>' + n(r.pkg) + '만</div><div class="u">VAT 별도 · 정상가 '+n(r.normal)+'만</div>';
+  }
+
+  const why = (r.reasons && r.reasons.length)
+    ? '<ul>' + r.reasons.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+    : '<ul><li>입력 조건상 기본 검토 대상</li></ul>';
+
+  const caut = cautionsOf(r, A);
+
+  return '<div class="rec' + (on?' on':'') + (r.deferred?' locked':'') + '" data-pid="'+r.id+'">' +
+    '<div class="rec-top">' +
+      '<div class="rec-check">' + (on?'✓':'') + '</div>' +
+      '<div style="min-width:0"><div class="rec-name">' + esc(r.name) + '</div>' +
+      '<div class="rec-cat">' + esc(r.cat) + ' · 적합도 ' + r.score + '</div></div>' +
+      '<div class="rec-price">' + priceHtml + '</div>' +
+    '</div>' +
+    '<div class="rec-why">' + why + '</div>' +
+    '<div class="rec-tags">' + tags.join('') + '</div>' +
+    (caut.length ? '<div class="rec-eff" style="color:var(--warn)"><b>확인</b> ' + esc(caut[0]) + '</div>' : '') +
+    '<div class="rec-eff"><b>기대효과</b> ' + esc(r.effect) + '</div>' +
+  '</div>';
+}
+
+$('phaseWrap').addEventListener('click', e => {
+  const card = e.target.closest('.rec');
+  if(!card) return;
+  const id = card.dataset.pid;
+  checkedMap[id] = !checkedMap[id];
+  lsSet(K.checked, {sig:signature(), map:checkedMap});
+  renderPhases();
+  renderQuote();
+  renderGantt();
+  renderSteps();
+});
+
+function sumChecked(){
+  return RECS.filter(r => checkedMap[r.id]).reduce((s, r) => s + (priceMode === 'normal' ? r.normal : r.pkg), 0);
+}
+function renderQuote(){
+  const list = RECS.filter(r => checkedMap[r.id]);
+  const total = sumChecked();
+  const normalTotal = list.reduce((s, r) => s + r.normal, 0);
+  const pkgTotal = list.reduce((s, r) => s + r.pkg, 0);
+  $('qTotal').innerHTML = n(total) + '<small>만 원</small>';
+  let d = list.length + '건 선택';
+  if(priceMode === 'pkg' && normalTotal > pkgTotal) d += ' · 정상가 ' + n(normalTotal) + '만 → ' + n(normalTotal - pkgTotal) + '만 절감';
+  if(priceMode === 'normal') d += ' · 정상가 기준';
+  if(list.some(r => r.perf)) d += ' · 성과보수(확정 지원금 5%) 별도';
+  $('qDetail').innerHTML = esc(d);
+  $('btnQuoteTop').textContent = priceMode === 'pkg' ? '정상가로 보기' : '패키지가로 보기';
+}
+$('btnQuoteTop').addEventListener('click', () => {
+  priceMode = priceMode === 'pkg' ? 'normal' : 'pkg';
+  renderPhases(); renderQuote();
+});
+
+/* ---------- gantt ---------- */
+function monthLabels(){
+  const now = new Date();
+  const out = [];
+  for(let i = 0; i < 12; i++){
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    out.push({m:(d.getMonth()+1), y:d.getFullYear(), now:i===0});
+  }
+  return out;
+}
+function renderGantt(){
+  const ml = monthLabels();
+  let html = '<div class="g-row g-head"><div class="g-lab">과제 <span class="gs">선택 상품 기준 자동 배치</span></div><div class="g-track">' +
+    ml.map((x,i) => '<div class="g-mcell' + (x.now?' now':'') + '">' + (i+1) + 'M<b>' + x.m + '월</b></div>').join('') +
+    '</div></div>';
+  ROWS.forEach(r => {
+    const start = Math.max(1, Math.min(12, r.m[0]));
+    const dur = Math.max(1, Math.min(13 - start, r.m[1]));
+    const cls = r.p === 0 ? 'base' : ('p' + r.p);
+    html += '<div class="g-row"><div class="g-lab">' + esc(r.sn || r.t) + '<span class="gs">' + esc(r.s) + '</span></div>' +
+      '<div class="g-track"><div class="g-bar ' + cls + '" style="grid-column:' + start + ' / span ' + dur + '">' +
+      (dur >= 2 ? start + '~' + (start+dur-1) + 'M' : (start + 'M')) + '</div></div></div>';
+  });
+  $('gantt').innerHTML = html;
+  $('ganttLegend').innerHTML =
+    '<span><i style="background:var(--line-2);border:1px solid var(--line)"></i>진단·준비</span>' +
+    '<span><i style="background:linear-gradient(90deg,#1a4a86,#0E2D5C)"></i>Phase 1</span>' +
+    '<span><i style="background:linear-gradient(90deg,#2a6ba8,#1c4b80)"></i>Phase 2</span>' +
+    '<span><i style="background:linear-gradient(90deg,#B8893B,#96702c)"></i>Phase 3</span>' +
+    '<span><i style="background:linear-gradient(90deg,#5b7a9e,#3b5578)"></i>Phase 4</span>' +
+    '<span style="margin-left:auto">M1 = ' + monthLabels()[0].y + '년 ' + monthLabels()[0].m + '월</span>';
+}
+function renderSteps(){
+  $('stepList').innerHTML = ROWS.map((r, i) => {
+    const end = r.m[0] + r.m[1] - 1;
+    return '<div class="step"><div class="step-no">' + String(i+1).padStart(2,'0') + '</div>' +
+      '<div><div class="step-t">' + esc(r.t) + '</div><div class="step-d">' + esc(r.s) + '</div>' +
+      '<div class="step-m">' + r.m[0] + 'M ~ ' + end + 'M' + (r.p ? ' · Phase ' + r.p : '') + '</div>' +
+      (r.d && r.d.length ? '<div class="step-docs"><b>필요 서류</b> ' + esc(r.d.slice(0,3).join(' · ')) + (r.d.length>3?' 외 '+(r.d.length-3)+'종':'') + '</div>' : '') +
+      '</div></div>';
+  }).join('');
+}
+
+/* ---------- docs ---------- */
+function renderDocs(){
+  const base = DOCS.filter(d => d.g === 'base');
+  const extra = DOCS.filter(d => d.g !== 'base');
+  const group = (title, arr) => {
+    if(!arr.length) return '';
+    return '<div class="cl-group"><h4>' + title + '<span>' + arr.length + '종</span></h4><div class="cl-grid">' +
+      arr.map(d => '<div class="cl-item"><div class="cl-box"></div><div class="cl-body">' +
+        '<div class="cl-name">' + esc(d.n) + '</div><div class="cl-why">' + esc(d.w) + '</div></div></div>').join('') +
+      '</div></div>';
+  };
+  $('docWrap').innerHTML = group('기본 서류 · 모든 과제 공통', base) + group('조건별 추가 서류', extra);
+  $('docCount').textContent = DOCS.length + '종 · 조건 자동 반영';
+}
+function renderDisclaimer(){
+  $('disclaimer').innerHTML =
+    '<b>고지 사항</b>' +
+    '<ol>' +
+    '<li>본 진단은 상담용 1차 스크리닝이며, 지원사업 선정·인증 취득·자금 승인을 보장하지 않습니다. 최종 가능 여부는 공고 원문과 심사기관 판단에 따릅니다.</li>' +
+    '<li>표시 금액은 정도파트너스 표준 용역계약서 별지 1의 <b>공식 정상가·패키지 할인가</b>이며 <b>VAT 별도</b>입니다. 관납료·심사료·변리사·시험분석 등 외부 실비는 별도 부담입니다.</li>' +
+    '<li>환불(계약서 제8조): 인증·확인·등록 항목은 의뢰인이 협조하고 중단하지 않았는데 최종 미취득 시 계약금액 100% 환불(최종 결과 확인일부터 14일 이내, 패키지는 기준금액 비율 배분)입니다. <b>정부지원사업·정부 R&D·정부바우처·정책자금은 결과와 무관하게 환불 불가</b>입니다. 단순 변심·자료 지연·2회 이상 연락 후 미회신·관납료 미납·허위자료는 제외됩니다. 별지 1에 열거되지 않은 용역(법인 설립·대학 MOU·특허·나라장터 등)은 100% 환불 조항의 적용 대상이 아니며 계약서 일반 조항에 따릅니다.</li>' +
+    '<li>정부지원사업·정부 R&D의 성과보수는 확정 지원금의 5%이며, 공고문이 성과보수를 제한하는 경우 그 기준이 우선합니다.</li>' +
+    '<li>일정·금액은 1차 컨설팅 기준 예시이며, 기업 실사와 공고 일정에 따라 조정됩니다.</li>' +
+    '</ol>';
+}
+
+/* ===================== 7. EXPORT ===================== */
+function buildMarkdown(){
+  const now = new Date();
+  const client = ($('clientName').value || '').trim();
+  const L = [];
+  L.push('# ' + (client ? client + ' ' : '') + '기업 진단 · 12개월 수행계획');
+  L.push('');
+  L.push('- 작성: 정도파트너스 서울동부본부 · 이재호 팀장');
+  L.push('- 진단일: ' + now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0'));
+  L.push('- 금액: VAT 별도 · 외부 실비(관납료·심사료·변리사 등) 별도');
+  L.push('');
+  L.push('## 1. 진단 요약');
+  QUESTIONS.forEach((q, i) => {
+    const v = A[q.id];
+    let txt;
+    if(Array.isArray(v)) txt = v.map(x => (LBL[q.id]&&LBL[q.id][x])||x).join(', ');
+    else txt = (LBL[q.id]&&LBL[q.id][v]) || '-';
+    L.push('- ' + String(i+1).padStart(2,'0') + '. ' + q.title.replace(/\s*\(복수[^)]*\)/,'') + ': ' + txt);
+  });
+  L.push('');
+  L.push('## 2. 핵심 경고 · 체크포인트');
+  WARNS.forEach(w => {
+    L.push('- [' + (w.lv === 'crit' ? '긴급' : w.lv === 'warn' ? '주의' : '안내') + '] ' + w.t);
+    L.push('  - ' + w.d);
+    if(w.a) L.push('  - ' + w.a);
+  });
+  L.push('');
+  L.push('## 3. 추천 상품 (선택 표시 = ○)');
+  L.push('');
+  L.push('| 선택 | 상품 | 구분 | 정상가 | 패키지가 | 환불 | 적합도 |');
+  L.push('|---|---|---|---|---|---|---|');
+  RECS.forEach(r => {
+    const rf = r.refund === 'full' ? '미취득 시 100%' : r.refund === 'none' ? '불가' : '미해당';
+    L.push('| ' + (checkedMap[r.id] ? '○' : '') + ' | ' + r.name + ' | ' + r.cat + ' | ' + n(r.normal) + '만 | ' + n(r.pkg) + '만 | ' + rf + ' | ' + r.score + ' |');
+  });
+  L.push('');
+  const sel = RECS.filter(r => checkedMap[r.id]);
+  L.push('**선택 견적 합계: ' + n(sumChecked()) + '만 원 (VAT 별도)** · ' + sel.length + '건');
+  if(sel.some(r => r.perf)) L.push('- 성과보수: 확정 지원금의 5% 별도(정부지원사업·정부 R&D)');
+  L.push('');
+  L.push('## 4. 12개월 로드맵');
+  ROWS.forEach(r => L.push('- ' + r.m[0] + 'M~' + (r.m[0]+r.m[1]-1) + 'M · ' + r.t + ' → ' + r.s));
+  L.push('');
+  L.push('## 5. 준비서류 체크리스트');
+  DOCS.forEach(d => L.push('- [ ] ' + d.n + ' — ' + d.w));
+  L.push('');
+  L.push('## 고지');
+  L.push('- 본 진단은 상담용 1차 스크리닝이며 선정·취득·승인을 보장하지 않습니다.');
+  L.push('- 인증·확인·등록은 협조·중단 없이 최종 미취득 시 계약금액 100% 환불(결과 확인일부터 14일 이내).');
+  L.push('- 정부지원사업·정부 R&D·정부바우처·정책자금은 결과와 무관하게 환불 불가.');
+  L.push('- 모든 금액 VAT 별도, 관납료·심사료·변리사 등 외부 실비 별도.');
+  return L.join('\n');
+}
+
+function copyText(text){
+  /* 이 화면에는 클립보드 API가 없거나 거절됩니다. 선택 가능한 텍스트를 띄우고,
+     가능한 경우에만 execCommand로 한 번 더 시도합니다. */
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0'; ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){ return false; }
+}
+$('btnCopyAll').addEventListener('click', async () => {
+  openExportModal();
+  const ok = await copyText(buildMarkdown());
+  toast(ok ? '복사했습니다 — 그대로 붙여넣으세요' : '복사가 막혔습니다 — 아래 텍스트를 길게 눌러 복사하세요');
+});
+$('btnExportMd').addEventListener('click', () => { openExportModal(); });
+
+function downloadMd(){
+  const now = new Date();
+  const client = ($('clientName').value || '기업').trim().replace(/[\\/:*?"<>|]/g,'');
+  const name = client + '_기업진단_' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '.md';
+  const blob = new Blob(['\ufeff' + buildMarkdown()], {type:'text/markdown;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+  toast('마크다운 파일로 저장했습니다');
+}
+$('btnPrint').addEventListener('click', () => {
+  try{ window.print(); }catch(e){ toast('인쇄를 열 수 없습니다 — 마크다운 저장을 이용하세요'); }
+});
+$('clientName').addEventListener('input', e => {
+  lsSet(K.client, e.target.value);
+  $('printClient').textContent = (e.target.value || '').trim() || '고객사';
+});
+
+/* ===================== 8. HISTORY ===================== */
+function labelOf(answers){
+  const f = LBL.form[answers.form] || '';
+  const a = LBL.age[answers.age] || '';
+  const ind = LBL.industry[answers.industry] || '';
+  const g = LBL.goal[answers.goal] || '';
+  return [f, a, ind, g].filter(Boolean).join(' · ') || '빈 진단';
+}
+function saveHistory(){
+  const hist = lsGet(K.hist, []);
+  const item = {
+    id: 'd' + Date.now(),
+    ts: new Date().toISOString(),
+    label: labelOf(A) + (($('clientName').value||'').trim() ? ' · ' + $('clientName').value.trim() : ''),
+    client: ($('clientName').value||'').trim(),
+    answers: JSON.parse(JSON.stringify(A))
+  };
+  hist.unshift(item);
+  const trimmed = hist.slice(0, 20);
+  const ok = lsSet(K.hist, trimmed);
+  toast(ok ? '진단 이력에 저장했습니다 (' + trimmed.length + '건)' : '저장 공간이 부족합니다');
+}
+$('btnSaveHistory').addEventListener('click', saveHistory);
+
+function openHistory(){
+  const hist = lsGet(K.hist, []);
+  let body = '';
+  if(!hist.length){
+    body = '<div class="empty">저장된 진단이 없습니다.<br>결과 화면에서 ‘이 진단 저장’을 누르면 여기에 남습니다.</div>';
+  }else{
+    body = '<div class="modal-list">' + hist.map(h => {
+      const d = new Date(h.ts);
+      const ds = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0') + ' ' +
+        String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+      return '<div class="hist" style="cursor:default">' +
+        '<div style="min-width:0;flex:1"><div class="h-d">' + ds + '</div><div class="h-l">' + esc(h.label) + '</div></div>' +
+        '<button class="btn sm" data-load="' + h.id + '">불러오기</button>' +
+        '<button class="h-x" data-del="' + h.id + '" title="삭제" aria-label="삭제">✕</button></div>';
+    }).join('') + '</div>';
+  }
+  openModal('저장된 진단 이력', '이 기기 브라우저에 저장된 기록입니다. 불러오면 그 시점 문항으로 다시 계산합니다.', body,
+    [{t:'닫기', fn:closeModal}]);
+}
+
+/* ===================== 9. MODAL ===================== */
+function openModal(title, sub, bodyHtml, actions){
+  $('modalTitle').textContent = title;
+  $('modalSub').textContent = sub || '';
+  $('modalBody').innerHTML = bodyHtml;
+  $('modalActions').innerHTML = '';
+  (actions || []).forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (a.primary ? 'btn-primary' : '');
+    b.textContent = a.t;
+    b.addEventListener('click', a.fn);
+    $('modalActions').appendChild(b);
+  });
+  $('modal').classList.remove('hidden');
+}
+function closeModal(){ $('modal').classList.add('hidden'); }
+$('modal').addEventListener('click', e => { if(e.target.dataset.close) closeModal(); });
+$('modalBody').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  const load = e.target.closest('[data-load]');
+  if(del){
+    const id = del.dataset.del;
+    confirmModal('이 진단을 삭제할까요?', '삭제한 기록은 되돌릴 수 없습니다.', () => {
+      const list = lsGet(K.hist, []).filter(x => x.id !== id);
+      lsSet(K.hist, list);
+      openHistory();
+      toast('삭제했습니다');
+    });
+    return;
+  }
+  if(load){
+    const item = lsGet(K.hist, []).find(x => x.id === load.dataset.load);
+    if(!item) return;
+    A = normalizeAnswers(item.answers || {});
+    saveAnswers();
+    lsSet(K.client, item.client || '');
+    lsDel(K.checked);
+    closeModal();
+    buildResult();
+    showScreen('result');
+    toast('저장된 진단을 불러왔습니다');
+  }
+});
+function confirmModal(title, sub, onYes){
+  openModal(title, sub, '', []);
+  const no = document.createElement('button');
+  no.className = 'btn'; no.textContent = '취소'; no.addEventListener('click', closeModal);
+  const yes = document.createElement('button');
+  yes.className = 'btn btn-danger'; yes.textContent = '삭제';
+  yes.addEventListener('click', () => { closeModal(); onYes(); });
+  $('modalActions').appendChild(no); $('modalActions').appendChild(yes);
+}
+function openExportModal(){
+  const md = buildMarkdown();
+  openModal('결과 복사 · 저장', '아래 텍스트를 길게 눌러 전체 선택·복사한 뒤 카톡·메일·노션에 붙여넣으세요. .md 파일로도 저장할 수 있습니다.', '', []);
+  const body = $('modalBody');
+  body.innerHTML = '<textarea class="export-area" id="exportTa" readonly></textarea>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" id="dlLink" download="진단결과.md">파일로 저장</a>' +
+    '<button class="btn" id="copyMd">전체 복사</button></div>';
+  const ta = $('exportTa');
+  ta.value = md;
+  const now = new Date();
+  const client = ($('clientName').value || '기업').trim().replace(/[\\/:*?"<>|]/g,'');
+  const fname = client + '_기업진단_' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '.md';
+  const blob = new Blob(['\ufeff' + md], {type:'text/markdown;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = $('dlLink');
+  link.href = url;
+  link.setAttribute('download', fname);
+  link.addEventListener('click', () => {
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('파일로 저장했습니다');
+  });
+  $('copyMd').addEventListener('click', async () => {
+    const ok = await copyText(md);
+    toast(ok ? '복사했습니다' : '복사가 막혔습니다 — 위 텍스트를 길게 눌러 복사하세요');
+  });
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'btn'; closeBtn.textContent = '닫기';
+  closeBtn.addEventListener('click', closeModal);
+  $('modalActions').appendChild(closeBtn);
+}
+
+/* ===================== 10. NAV ===================== */
+$('btnStart').addEventListener('click', () => {
+  const has = answeredCount() > 0;
+  const begin = () => {
+    A = {}; cursor = 0;
+    saveAnswers();
+    lsDel(K.checked);
+    renderQuestions();
+    showScreen('quiz');
+  };
+  if(!has){ begin(); return; }
+  openModal('새 진단을 시작할까요?', '작성 중인 응답이 초기화됩니다. 저장된 이력은 그대로 남습니다.', '', []);
+  const cancel = document.createElement('button');
+  cancel.className = 'btn'; cancel.textContent = '취소';
+  cancel.addEventListener('click', closeModal);
+  const go = document.createElement('button');
+  go.className = 'btn btn-primary'; go.textContent = '새로 시작';
+  go.addEventListener('click', () => { closeModal(); begin(); });
+  $('modalActions').appendChild(cancel);
+  $('modalActions').appendChild(go);
+});
+$('btnEdit').addEventListener('click', () => {
+  const q = firstUnanswered();
+  cursor = q ? q.part - 1 : 0;
+  renderQuestions();
+  showScreen('quiz');
+  toast('문항을 수정하면 결과가 새로 계산됩니다');
+});
+$('btnResume').addEventListener('click', () => {
+  A = normalizeAnswers(lsGet(K.answers, {}));
+  cursor = lsGet(K.cursor, 0);
+  if(cursor >= PARTS.length) cursor = 0;
+  const c = answeredCount();
+  if(c === 0){ toast('저장된 응답이 없습니다'); return; }
+  if(c === QUESTIONS.length){ buildResult(); showScreen('result'); toast('완료된 진단을 불러왔습니다'); }
+  else { renderQuestions(); showScreen('quiz'); toast(c + '/22 문항에서 이어갑니다'); }
+});
+$('btnHistoryIntro').addEventListener('click', openHistory);
+$('btnHistoryTop').addEventListener('click', openHistory);
+$('btnHistoryResult').addEventListener('click', openHistory);
+$('btnHome').addEventListener('click', () => {
+  const scr = ['intro','quiz','result'].find(s => !$('screen-'+s).classList.contains('hidden'));
+  if(scr === 'quiz'){ saveAnswers(); showScreen('intro'); }
+  else if(scr === 'result'){ showScreen('intro'); }
+  else showScreen('intro');
+});
+$('btnNewDiag').addEventListener('click', () => {
+  openModal('새 진단을 시작할까요?', '현재 화면의 진단은 저장하지 않으면 사라집니다. 이력에 남기려면 먼저 ‘이 진단 저장’을 눌러 주세요.', '', []);
+  const no = document.createElement('button'); no.className='btn'; no.textContent='취소';
+  no.addEventListener('click', closeModal);
+  const yes = document.createElement('button'); yes.className='btn btn-primary';
+  yes.textContent = '저장하고 새로 시작';
+  yes.addEventListener('click', () => {
+    saveHistory(); closeModal();
+    A = {}; cursor = 0; checkedMap = {};
+    saveAnswers(); lsDel(K.checked);
+    renderQuestions(); showScreen('quiz');
+  });
+  const only = document.createElement('button'); only.className='btn';
+  only.textContent = '저장 없이 시작';
+  only.addEventListener('click', () => {
+    closeModal(); A = {}; cursor = 0; checkedMap = {};
+    saveAnswers(); lsDel(K.checked);
+    renderQuestions(); showScreen('quiz');
+  });
+  $('modalActions').appendChild(no);
+  $('modalActions').appendChild(only);
+  $('modalActions').appendChild(yes);
+});
+
+/* ===================== 11. INIT ===================== */
+(function init(){
+  A = normalizeAnswers(lsGet(K.answers, {}));
+  cursor = lsGet(K.cursor, 0) || 0;
+  if(typeof cursor !== 'number' || cursor < 0 || cursor >= PARTS.length) cursor = 0;
+  const c = answeredCount();
+  const scr = lsGet(K.screen, 'intro');
+  if(c > 0){
+    $('btnResume').textContent = c === QUESTIONS.length ? '결과 다시 보기' : '이어서 하기 (' + c + '/22)';
+  }else{
+    $('btnResume').classList.add('hidden');
+  }
+  if(scr === 'result' && c === QUESTIONS.length){
+    buildResult(); showScreen('result');
+  }else if(scr === 'quiz' && c > 0){
+    renderQuestions(); showScreen('quiz');
+  }else{
+    showScreen('intro');
+  }
+})();
+
+
+</script>
+</body>
+</html>
